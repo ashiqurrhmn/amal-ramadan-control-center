@@ -1,0 +1,160 @@
+{
+  "_readme": "SAMPLE content to build and test the screens. It is NOT reviewed. The final religious text and sources will be supplied by Amal's reviewer. The Dart code must render whatever this file contains and must never contain religious text itself. Do not add your own religious text. The translations of items r1 and r3 only show the shape of the data and are also NOT reviewed.",
+  "schemaVersion": 1,
+  "parts": {
+    "rahmah": {
+      "title": "Rahmah",
+      "meaning": "Mercy",
+      "days": "Days 1 to 10",
+      "summary": "Small acts of kindness for the first ten days.",
+      "items": [
+        {
+          "id": "r1",
+          "type": "deed",
+          "title": "Thank someone who helped you today",
+          "reviewStatus": "sample_not_reviewed",
+          "translations": {
+            "bn": {
+              "title": "আজ যিনি আপনাকে সাহায্য করেছেন, তাঁকে ধন্যবাদ জানান"
+            },
+            "ur": {
+              "title": "آج جس نے آپ کی مدد کی اس کا شکریہ ادا کریں"
+            },
+            "ar": {
+              "title": "اشكر شخصًا ساعدك اليوم"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "type": "deed",
+          "title": "Feed a fasting person or share your iftar",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "r3",
+          "type": "deed",
+          "title": "Call or visit a relative",
+          "reviewStatus": "sample_not_reviewed",
+          "translations": {
+            "bn": {
+              "title": "কোনো আত্মীয়কে ফোন করুন বা দেখতে যান"
+            },
+            "ur": {
+              "title": "کسی رشتہ دار کو فون کریں یا ان سے ملنے جائیں"
+            },
+            "ar": {
+              "title": "اتصل بأحد أقاربك أو قم بزيارته"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "type": "deed",
+          "title": "Give a small amount in charity",
+          "reviewStatus": "sample_not_reviewed"
+        }
+      ]
+    },
+    "maghfirah": {
+      "title": "Maghfirah",
+      "meaning": "Forgiveness",
+      "days": "Days 11 to 20",
+      "summary": "Ask for forgiveness and make a fresh start.",
+      "items": [
+        {
+          "id": "m1",
+          "type": "counter",
+          "title": "Seek forgiveness",
+          "target": 100,
+          "arabic": "أَسْتَغْفِرُ اللَّهَ",
+          "transliteration": "Astaghfirullah",
+          "translation": "I seek forgiveness from Allah",
+          "source": "sample",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "m2",
+          "type": "deed",
+          "title": "Make peace with someone you argued with",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "m3",
+          "type": "deed",
+          "title": "Write down one habit you want to leave",
+          "reviewStatus": "sample_not_reviewed"
+        }
+      ]
+    },
+    "nijat": {
+      "title": "Nijat",
+      "meaning": "Freedom from the Fire",
+      "days": "Day 21 to the end",
+      "summary": "The last ten days and the odd nights.",
+      "oddNights": [
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "items": [
+        {
+          "id": "n1",
+          "type": "nightDeed",
+          "title": "Pray Taraweeh",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "n2",
+          "type": "nightDeed",
+          "title": "Pray in the last part of the night",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "n3",
+          "type": "nightDeed",
+          "title": "Read some Quran",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "n4",
+          "type": "nightDeed",
+          "title": "Make dua",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "n5",
+          "type": "nightDeed",
+          "title": "Give charity",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "n6",
+          "type": "dua",
+          "title": "A dua for the odd nights",
+          "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+          "transliteration": "Allahumma innaka afuwwun tuhibbul afwa fa'fu anni",
+          "translation": "O Allah, You are Pardoning and You love to pardon, so pardon me",
+          "source": "sample",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "n7",
+          "type": "info",
+          "title": "Zakat al-Fitr",
+          "body": "Pay Zakat al-Fitr before the Eid prayer. Ask a qualified person about the amount.",
+          "reviewStatus": "sample_not_reviewed"
+        },
+        {
+          "id": "n8",
+          "type": "info",
+          "title": "Itikaf",
+          "body": "If you plan to stay in the mosque for worship in the last ten days, make a plan with your family and your imam.",
+          "reviewStatus": "sample_not_reviewed"
+        }
+      ]
+    }
+  }
+}

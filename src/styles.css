@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ==========================================================================
+   Amal Admin theme: LIGHT ONLY.
+   Layout and components follow the "Amal Admin" dashboard (see
+   01_design_kit/reference_screens). Neutral surfaces and fonts come from the
+   Amal website tokens. The accents (teal, gold, violet, coral) and the navy
+   sidebar come from the dashboard itself.
+   Do not add colors. If a token is missing, write the question in your report.
+   ========================================================================== */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-navy: var(--navy);
+  --color-navy-fg: var(--navy-fg);
+  --color-navy-muted: var(--navy-muted);
+  --color-navy-active: var(--navy-active);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-violet: var(--violet);
+  --color-coral: var(--coral);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+}
+
+@theme {
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Surfaces (from the Amal website tokens) */
+  --background: #fff8f0; /* cream page */
+  --foreground: #1a1a2e; /* all dark text */
+  --card: #ffffff;
+  --card-foreground: #1a1a2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a2e;
+  --muted: #f0ebe1;
+  --muted-foreground: #5a5a5a;
+  --secondary: #f0ebe1;
+  --secondary-foreground: #1a1a2e;
+  --accent: #e3f0ec;
+  --accent-foreground: #1a1a2e;
+  --border: rgba(26, 26, 46, 0.12);
+  --input: #8f8f99; /* form field borders need 3:1 against white */
+  --destructive: #b3321f;
+  --destructive-foreground: #ffffff;
+
+  /* Dashboard accents (from the Amal Admin dashboard) */
+  --navy: #1b1f33; /* sidebar */
+  --navy-fg: #e8eaf4;
+  --navy-muted: #9aa0be;
+  --navy-active: #263047;
+  --teal: #2e7d6f; /* primary action, active state, selected toggle */
+  --teal-soft: #e3f0ec;
+  --gold: #c9973b; /* chart color and "Sample data" border only */
+  --gold-soft: #f8efd9;
+  --gold-deep: #8a6420; /* gold TEXT on light surfaces */
+  --violet: #7c6fd6; /* chart color */
+  --coral: #d9735b; /* chart color */
+
+  /* Status colors: always together with an icon or a word, never alone */
+  --good: #1e7a45;
+  --good-soft: #e4f3ea;
+  --warn: #8a6420;
+  --warn-soft: #f8efd9;
+  --bad: #b3321f;
+  --bad-soft: #fbe7e3;
+
+  --primary: var(--teal);
+  --primary-foreground: #ffffff;
+  --ring: var(--teal);
+
+  /* Script fonts for content in other languages */
+  --font-arabic: "Amiri", "Times New Roman", serif;
+  --font-bengali: "Noto Sans Bengali", var(--font-body);
+  --font-urdu: "Noto Nastaliq Urdu", var(--font-body);
+  --font-arabic-ui: "Noto Naskh Arabic", "Amiri", var(--font-body);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Script classes for multilingual inputs and tables */
+.text-bengali {
+  font-family: var(--font-bengali);
+}
+.text-arabic-ui {
+  font-family: var(--font-arabic-ui);
+}
+.text-urdu {
+  font-family: var(--font-urdu);
+  /* Nastaliq glyphs go below the baseline: extra line height is required. */
+  line-height: 2.1;
+  padding-block: 0.15rem;
+}
+input.text-urdu,
+textarea.text-urdu {
+  line-height: 2.2;
+}
+/* Placeholders stay in the Latin font so that they stay readable */
+.text-bengali::placeholder,
+.text-urdu::placeholder,
+.text-arabic-ui::placeholder {
+  font-family: var(--font-body);
+  line-height: normal;
+}
+/* Small language labels: Nastaliq is unreadable at small sizes, use Naskh */
+.script-label-ur {
+  font-family: var(--font-arabic-ui);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
