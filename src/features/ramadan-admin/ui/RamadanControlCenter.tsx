@@ -13,6 +13,9 @@ import {
 import { PageHeader } from "./PageHeader";
 import { ShellSidebar, type RamadanPageId } from "./ShellSidebar";
 import { ForbiddenScreen, SignInRequiredScreen } from "./StateViews";
+import { FeatureFlagsPage } from "./pages/FeatureFlagsPage";
+import { OverviewPage } from "./pages/OverviewPage";
+import { SchedulePage } from "./pages/SchedulePage";
 
 export interface RamadanControlCenterProps {
   initialPage?: RamadanPageId;
@@ -65,14 +68,22 @@ export function RamadanControlCenter({ initialPage = "overview" }: RamadanContro
         />
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>{pageMeta.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">{pageMeta.meta}</p>
-            </CardContent>
-          </Card>
+          {activePage === "overview" ? (
+            <OverviewPage onNavigate={setActivePage} />
+          ) : activePage === "schedule" ? (
+            <SchedulePage />
+          ) : activePage === "flags" ? (
+            <FeatureFlagsPage />
+          ) : (
+            <Card>
+              <CardHeader>
+                <CardTitle>{pageMeta.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">{pageMeta.meta}</p>
+              </CardContent>
+            </Card>
+          )}
         </main>
       </div>
     </div>
