@@ -1,5 +1,17 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/ui";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/ui";
 import { MESSAGES } from "../messages";
 import {
   useClock,
@@ -13,6 +25,7 @@ import {
 import { PageHeader } from "./PageHeader";
 import { ShellSidebar, type RamadanPageId } from "./ShellSidebar";
 import { ForbiddenScreen, SignInRequiredScreen } from "./StateViews";
+import { ContentPage } from "./pages/ContentPage";
 import { FeatureFlagsPage } from "./pages/FeatureFlagsPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { SchedulePage } from "./pages/SchedulePage";
@@ -33,6 +46,8 @@ export function RamadanControlCenter({ initialPage = "overview" }: RamadanContro
 
   const [activePage, setActivePage] = useState<RamadanPageId>(initialPage);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [hasUnsavedContent, setHasUnsavedContent] = useState(false);
+  const [pendingPage, setPendingPage] = useState<RamadanPageId | null>(null);
 
   if (!session) {
     return <SignInRequiredScreen />;
@@ -51,11 +66,20 @@ export function RamadanControlCenter({ initialPage = "overview" }: RamadanContro
     content: MESSAGES.pages.content,
   }[activePage];
 
+  const handleRequestSelectPage = (nextPage: RamadanPageId) => {
+    if (nextPage === activePage) return;
+    if (activePage === "content" && hasUnsavedContent) {
+      setPendingPage(nextPage);
+      return;
+    }
+    setActivePage(nextPage);
+  };
+
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">
       <ShellSidebar
         activePage={activePage}
-        onSelectPage={setActivePage}
+        onSelectPage={handleRequestSelectPage}
         drawerOpen={drawerOpen}
         onCloseDrawer={() => setDrawerOpen(false)}
       />
@@ -67,13 +91,15 @@ export function RamadanControlCenter({ initialPage = "overview" }: RamadanContro
           onOpenDrawer={() => setDrawerOpen(true)}
         />
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="w-full flex-1 px-4 py-6 sm:px-6">
           {activePage === "overview" ? (
-            <OverviewPage onNavigate={setActivePage} />
+            <OverviewPage onNavigate={handleRequestSelectPage} />
           ) : activePage === "schedule" ? (
             <SchedulePage />
           ) : activePage === "flags" ? (
             <FeatureFlagsPage />
+          ) : activePage === "content" ? (
+            <ContentPage onUnsavedChange={setHasUnsavedContent} />
           ) : (
             <Card>
               <CardHeader>
@@ -86,6 +112,39 @@ export function RamadanControlCenter({ initialPage = "overview" }: RamadanContro
           )}
         </main>
       </div>
+
+      {/* Warning dialog when leaving Content page with unsaved changes */}
+      <Dialog
+        open={pendingPage !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingPage(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Unsaved changes</DialogTitle>
+            <DialogDescription>{MESSAGES.content.unsavedChangesWarning}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setPendingPage(null)}>
+              {MESSAGES.states.cancel}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={() => {
+                if (pendingPage) {
+                  setHasUnsavedContent(false);
+                  setActivePage(pendingPage);
+                }
+                setPendingPage(null);
+              }}
+            >
+              {MESSAGES.states.confirm}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
