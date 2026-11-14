@@ -59,6 +59,35 @@ describe("workflow logic", () => {
       }).valid,
     ).toBe(true);
   });
+
+  it("voids an approval and returns the status to draft when an approved draft is edited and saved", async () => {
+    const { DemoClock, DEMO_SESSIONS, MockContentRepository } =
+      await import("@/demo/mockRepositories");
+    const repo = new MockContentRepository({
+      getNetworkMode: () => "normal",
+      getSession: () => DEMO_SESSIONS.super_admin,
+      getClock: () => new DemoClock("2027-02-01T09:00:00Z"),
+    });
+
+    const d1 = await repo.saveDraft(structuredClone(sampleContent), null);
+    expect(d1.status).toBe("draft");
+
+    const d2 = await repo.submitForReview(d1.version);
+    expect(d2.status).toBe("in_review");
+
+    const d3 = await repo.recordReview(
+      { decision: "approve", reviewerName: "Reviewer Example", note: "Approved" },
+      d2.version,
+    );
+    expect(d3.status).toBe("approved");
+
+    // Any subsequent edit/save voids the approval and returns status to "draft"
+    const edited = structuredClone(d3.content);
+    edited.parts.rahmah.items[0].title = "Sample item 1 edited";
+    const d4 = await repo.saveDraft(edited, d3.version);
+    expect(d4.status).toBe("draft");
+    expect(d4.reviewerName).toBeUndefined();
+  });
 });
 
 describe("content logic and schema", () => {

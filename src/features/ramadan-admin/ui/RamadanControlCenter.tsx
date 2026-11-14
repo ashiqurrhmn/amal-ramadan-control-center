@@ -1,10 +1,6 @@
 import { useState } from "react";
 import {
   Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -28,7 +24,9 @@ import { ForbiddenScreen, SignInRequiredScreen } from "./StateViews";
 import { ContentPage } from "./pages/ContentPage";
 import { FeatureFlagsPage } from "./pages/FeatureFlagsPage";
 import { OverviewPage } from "./pages/OverviewPage";
+import { QuranPlanPage } from "./pages/QuranPlanPage";
 import { SchedulePage } from "./pages/SchedulePage";
+import { SuhoorIftarPage } from "./pages/SuhoorIftarPage";
 
 export interface RamadanControlCenterProps {
   initialPage?: RamadanPageId;
@@ -98,17 +96,12 @@ export function RamadanControlCenter({ initialPage = "overview" }: RamadanContro
             <SchedulePage />
           ) : activePage === "flags" ? (
             <FeatureFlagsPage />
-          ) : activePage === "content" ? (
-            <ContentPage onUnsavedChange={setHasUnsavedContent} />
+          ) : activePage === "quran-plan" ? (
+            <QuranPlanPage />
+          ) : activePage === "suhoor-iftar" ? (
+            <SuhoorIftarPage />
           ) : (
-            <Card>
-              <CardHeader>
-                <CardTitle>{pageMeta.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">{pageMeta.meta}</p>
-              </CardContent>
-            </Card>
+            <ContentPage onUnsavedChange={setHasUnsavedContent} />
           )}
         </main>
       </div>

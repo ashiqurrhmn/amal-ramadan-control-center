@@ -1,0 +1,132 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { describe, expect, it, vi } from "vitest";
+import {
+  ClockProvider,
+  ContentRepositoryProvider,
+  DataSourceProvider,
+  FlagsRepositoryProvider,
+  InsightsSourceProvider,
+  RamadanControlCenter,
+  ScheduleRepositoryProvider,
+  SessionProvider,
+  type AdminSession,
+  type Clock,
+  type RamadanPageId,
+} from "@/features/ramadan-admin";
+import { ContentMultilingualField } from "@/features/ramadan-admin/ui/pages/ContentMultilingualField";
+import {
+  DEMO_SESSIONS,
+  DemoClock,
+  MockContentRepository,
+  MockFlagsRepository,
+  MockScheduleRepository,
+} from "@/demo/mockRepositories";
+import { SyntheticInsightsSource } from "@/demo/syntheticInsights";
+
+function renderControlCenterWithSession(
+  session: AdminSession | null,
+  initialPage: RamadanPageId = "overview",
+) {
+  const fixedClock: Clock = new DemoClock("2027-02-01T09:00:00Z");
+  const controls = {
+    getNetworkMode: () => "normal" as const,
+    getSession: () => session,
+    getClock: () => fixedClock,
+    isEmptyStats: () => false,
+  };
+  const scheduleRepo = new MockScheduleRepository(controls);
+  const flagsRepo = new MockFlagsRepository(controls);
+  const contentRepo = new MockContentRepository(controls);
+  const insightsSource = new SyntheticInsightsSource(controls);
+
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <ClockProvider value={fixedClock}>
+        <SessionProvider value={session}>
+          <DataSourceProvider value={{ isSample: true }}>
+            <ScheduleRepositoryProvider value={scheduleRepo}>
+              <FlagsRepositoryProvider value={flagsRepo}>
+                <ContentRepositoryProvider value={contentRepo}>
+                  <InsightsSourceProvider value={insightsSource}>
+                    <RamadanControlCenter initialPage={initialPage} />
+                  </InsightsSourceProvider>
+                </ContentRepositoryProvider>
+              </FlagsRepositoryProvider>
+            </ScheduleRepositoryProvider>
+          </DataSourceProvider>
+        </SessionProvider>
+      </ClockProvider>
+    </QueryClientProvider>,
+  );
+}
+
+describe("widgets and accessibility behavior", () => {
+  it("shows Forbidden for an account with the member role and Sign in required when signed out", () => {
+    const { unmount } = renderControlCenterWithSession(DEMO_SESSIONS.member);
+    expect(screen.getByRole("heading", { name: /Forbidden/i })).toBeInTheDocument();
+    unmount();
+
+    renderControlCenterWithSession(null);
+    expect(screen.getByRole("heading", { name: /Sign in required/i })).toBeInTheDocument();
+  });
+
+  it("asks for confirmation when turning the master Ramadan module switch off", async () => {
+    const user = userEvent.setup();
+    renderControlCenterWithSession(DEMO_SESSIONS.super_admin, "flags");
+
+    const masterSwitch = await screen.findByRole("switch", {
+      name: /Ramadan module \(Master switch\)/i,
+    });
+    expect(masterSwitch).toHaveAttribute("aria-checked", "true");
+
+    await user.click(masterSwitch);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { name: /Turn off the Ramadan module\?/i }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  it("renders Urdu and Arabic inputs with right-to-left direction and script classes", () => {
+    const onChange = vi.fn();
+    render(
+      <ContentMultilingualField
+        idPrefix="test-title"
+        fieldLabel="Title"
+        values={{
+          en: "Sample item 1",
+          bn: "",
+          ur: "Sample Urdu placeholder",
+          ar: "",
+        }}
+        onChange={onChange}
+      />,
+    );
+
+    const urduInput = screen.getByLabelText(/Urdu/i);
+    expect(urduInput).toHaveAttribute("dir", "rtl");
+    expect(urduInput.className).toContain("text-urdu");
+
+    const arabicInput = screen.getByLabelText(/Arabic/i);
+    expect(arabicInput).toHaveAttribute("dir", "rtl");
+    expect(arabicInput.className).toContain("text-arabic-ui");
+
+    const englishInput = screen.getByLabelText(/English/i);
+    expect(englishInput).toHaveAttribute("dir", "ltr");
+  });
+
+  it("throws an error that names the missing provider when rendered without a required provider", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<RamadanControlCenter />)).toThrow(
+      /Clock provider is missing\. Wrap the module in <ClockProvider>\./,
+    );
+    spy.mockRestore();
+  });
+});
