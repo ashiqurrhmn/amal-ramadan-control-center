@@ -1,0 +1,212 @@
+import { useMemo, useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster, toast } from "@/ui";
+import {
+  ClockProvider,
+  ContentRepositoryProvider,
+  DataSourceProvider,
+  FlagsRepositoryProvider,
+  InsightsSourceProvider,
+  RamadanControlCenter,
+  ScheduleRepositoryProvider,
+  SessionProvider,
+  type AdminSession,
+  type CalendarDate,
+  type Clock,
+} from "@/features/ramadan-admin";
+import { DemoControlPanel, type DemoSessionRole } from "./DemoControlPanel";
+import {
+  DEMO_SESSIONS,
+  DemoClock,
+  INITIAL_CLOCK_ISO,
+  INITIAL_FIRST_DAY,
+  MockContentRepository,
+  MockFlagsRepository,
+  MockScheduleRepository,
+  type NetworkMode,
+} from "./mockRepositories";
+import { SyntheticInsightsSource } from "./syntheticInsights";
+
+interface DemoRuntime {
+  clock: DemoClock;
+  getRole: () => DemoSessionRole;
+  setRoleValue: (r: DemoSessionRole) => void;
+  getNetworkMode: () => NetworkMode;
+  setNetworkModeValue: (m: NetworkMode) => void;
+  getEmptyStats: () => boolean;
+  setEmptyStatsValue: (e: boolean) => void;
+  scheduleRepo: MockScheduleRepository;
+  flagsRepo: MockFlagsRepository;
+  contentRepo: MockContentRepository;
+  insightsSource: SyntheticInsightsSource;
+}
+
+function createDemoRuntime(): DemoRuntime {
+  const clock = new DemoClock(INITIAL_CLOCK_ISO);
+  let currentRole: DemoSessionRole = "super_admin";
+  let currentNetwork: NetworkMode = "normal";
+  let currentEmptyStats = false;
+
+  const controls = {
+    getNetworkMode: () => currentNetwork,
+    getSession: (): AdminSession | null =>
+      currentRole === "signed_out" ? null : DEMO_SESSIONS[currentRole],
+    getClock: (): Clock => clock,
+    isEmptyStats: () => currentEmptyStats,
+  };
+
+  return {
+    clock,
+    getRole: () => currentRole,
+    setRoleValue: (r) => {
+      currentRole = r;
+    },
+    getNetworkMode: () => currentNetwork,
+    setNetworkModeValue: (m) => {
+      currentNetwork = m;
+    },
+    getEmptyStats: () => currentEmptyStats,
+    setEmptyStatsValue: (e) => {
+      currentEmptyStats = e;
+    },
+    scheduleRepo: new MockScheduleRepository(controls),
+    flagsRepo: new MockFlagsRepository(controls),
+    contentRepo: new MockContentRepository(controls),
+    insightsSource: new SyntheticInsightsSource(controls),
+  };
+}
+
+export function DemoApp() {
+  const [runtime] = useState<DemoRuntime>(() => createDemoRuntime());
+  const [role, setRole] = useState<DemoSessionRole>("super_admin");
+  const [networkMode, setNetworkMode] = useState<NetworkMode>("normal");
+  const [emptyStats, setEmptyStats] = useState(false);
+  const [isSampleData, setIsSampleData] = useState(true);
+  const [currentDate, setCurrentDate] = useState<Date>(() => new Date(INITIAL_CLOCK_ISO));
+  const [firstDay, setFirstDay] = useState<CalendarDate>(INITIAL_FIRST_DAY);
+
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            retry: false,
+            refetchOnWindowFocus: false,
+          },
+        },
+      }),
+  );
+
+  const session: AdminSession | null = role === "signed_out" ? null : DEMO_SESSIONS[role];
+
+  const handleChangeRole = (nextRole: DemoSessionRole) => {
+    runtime.setRoleValue(nextRole);
+    setRole(nextRole);
+  };
+
+  const handleSetDateAndTime = (calendarDate: CalendarDate, timeHHmm: string) => {
+    runtime.clock.setCalendarDateAndTime(calendarDate, timeHHmm);
+    setCurrentDate(runtime.clock.now());
+    setFirstDay(runtime.scheduleRepo.peekSchedule().firstDay);
+    void queryClient.invalidateQueries();
+  };
+
+  const handleJumpToRamadanDay = (dayNumber: number) => {
+    const schedFirstDay = runtime.scheduleRepo.peekSchedule().firstDay;
+    const newDate = runtime.clock.jumpToRamadanDay(schedFirstDay, dayNumber);
+    setCurrentDate(runtime.clock.now());
+    setFirstDay(schedFirstDay);
+    void queryClient.invalidateQueries();
+    toast.info(`Clock moved to ${newDate} (Day ${dayNumber} relative to ${schedFirstDay})`);
+  };
+
+  const handleChangeNetworkMode = (mode: NetworkMode) => {
+    runtime.setNetworkModeValue(mode);
+    setNetworkMode(mode);
+    void queryClient.invalidateQueries();
+  };
+
+  const handleToggleEmptyStats = (empty: boolean) => {
+    runtime.setEmptyStatsValue(empty);
+    setEmptyStats(empty);
+    void queryClient.invalidateQueries({ queryKey: ["ramadan", "insights"] });
+  };
+
+  const handleSimulateConflict = (target: "schedule" | "flags" | "content" | "all") => {
+    if (target === "schedule" || target === "all") {
+      runtime.scheduleRepo.simulateExternalEdit();
+    }
+    if (target === "flags" || target === "all") {
+      runtime.flagsRepo.simulateExternalEdit();
+    }
+    if (target === "content" || target === "all") {
+      runtime.contentRepo.simulateExternalEdit();
+    }
+    toast.warning(
+      "Simulated an external edit in the mock repository. Your next save on screen will trigger a ConflictError.",
+    );
+  };
+
+  const handleResetAll = () => {
+    runtime.clock.setDate(new Date(INITIAL_CLOCK_ISO));
+    runtime.scheduleRepo.reset();
+    runtime.flagsRepo.reset();
+    runtime.contentRepo.reset();
+    runtime.setNetworkModeValue("normal");
+    runtime.setEmptyStatsValue(false);
+    runtime.setRoleValue("super_admin");
+    setCurrentDate(runtime.clock.now());
+    setFirstDay(INITIAL_FIRST_DAY);
+    setNetworkMode("normal");
+    setEmptyStats(false);
+    setIsSampleData(true);
+    setRole("super_admin");
+    queryClient.clear();
+    void queryClient.invalidateQueries();
+    toast.success("All mock repositories and the demo clock were reset to sample data.");
+  };
+
+  const clockValue = useMemo<Clock>(
+    () => ({
+      now: () => new Date(currentDate.getTime()),
+    }),
+    [currentDate],
+  );
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ClockProvider value={clockValue}>
+        <SessionProvider value={session}>
+          <DataSourceProvider value={{ isSample: isSampleData }}>
+            <ScheduleRepositoryProvider value={runtime.scheduleRepo}>
+              <FlagsRepositoryProvider value={runtime.flagsRepo}>
+                <ContentRepositoryProvider value={runtime.contentRepo}>
+                  <InsightsSourceProvider value={runtime.insightsSource}>
+                    <RamadanControlCenter />
+                    <DemoControlPanel
+                      role={role}
+                      onChangeRole={handleChangeRole}
+                      currentDate={currentDate}
+                      firstDay={firstDay}
+                      onSetDateAndTime={handleSetDateAndTime}
+                      onJumpToRamadanDay={handleJumpToRamadanDay}
+                      networkMode={networkMode}
+                      onChangeNetworkMode={handleChangeNetworkMode}
+                      emptyStats={emptyStats}
+                      onToggleEmptyStats={handleToggleEmptyStats}
+                      isSampleData={isSampleData}
+                      onToggleSampleData={setIsSampleData}
+                      onSimulateConflict={handleSimulateConflict}
+                      onResetAll={handleResetAll}
+                    />
+                    <Toaster position="top-right" />
+                  </InsightsSourceProvider>
+                </ContentRepositoryProvider>
+              </FlagsRepositoryProvider>
+            </ScheduleRepositoryProvider>
+          </DataSourceProvider>
+        </SessionProvider>
+      </ClockProvider>
+    </QueryClientProvider>
+  );
+}
