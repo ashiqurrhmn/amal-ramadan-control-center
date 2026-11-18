@@ -9,23 +9,15 @@ export const MESSAGES = {
     searchPlaceholder: "Search pages...",
     openMenuLabel: "Open navigation menu",
     closeMenuLabel: "Close navigation menu",
-    disabledGroupHint: "Not part of this task",
+  },
+  theme: {
+    switchToDark: "Switch to dark mode",
+    switchToLight: "Switch to light mode",
+    darkMode: "Dark mode",
+    lightMode: "Light mode",
   },
   navGroups: {
-    overview: "Overview",
-    appAndProduct: "App and Product",
-    fellowship: "Fellowship",
     ramadan: "RAMADAN",
-  },
-  disabledNavItems: {
-    mainOverview: "Overview",
-    appHealth: "App Health",
-    soulStack: "Soul Stack",
-    amalGallery: "Amal Gallery",
-    fellowshipOverview: "Fellowship overview",
-    gRoute: "G Route",
-    creatorRoute: "Creator Route",
-    allMembers: "All Members",
   },
   pages: {
     overview: {

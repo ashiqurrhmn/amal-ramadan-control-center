@@ -19,7 +19,7 @@ export function PageHeader({ title, meta, onOpenDrawer, actions }: PageHeaderPro
   const todayStr = toCalendarDate(clock.now());
 
   return (
-    <header className="border-b bg-card/80 px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-30 shrink-0 border-b bg-card/95 px-4 py-4 shadow-sm backdrop-blur sm:px-6">
       <div className="flex w-full flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3">
           <button

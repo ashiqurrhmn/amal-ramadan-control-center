@@ -5,12 +5,13 @@ import {
   Calendar,
   FileText,
   LayoutDashboard,
-  Lock,
+  Moon,
   Search,
+  Sun,
   ToggleLeft,
   X,
 } from "lucide-react";
-import { cn, Input } from "@/ui";
+import { cn, Input, Switch } from "@/ui";
 import { MESSAGES } from "../messages";
 
 export type RamadanPageId =
@@ -55,38 +56,13 @@ const RAMADAN_NAV_ITEMS: readonly NavItemConfig[] = [
   },
 ];
 
-const OLD_GROUPS: readonly {
-  groupLabel: string;
-  items: readonly string[];
-}[] = [
-  {
-    groupLabel: MESSAGES.navGroups.overview,
-    items: [MESSAGES.disabledNavItems.mainOverview],
-  },
-  {
-    groupLabel: MESSAGES.navGroups.appAndProduct,
-    items: [
-      MESSAGES.disabledNavItems.appHealth,
-      MESSAGES.disabledNavItems.soulStack,
-      MESSAGES.disabledNavItems.amalGallery,
-    ],
-  },
-  {
-    groupLabel: MESSAGES.navGroups.fellowship,
-    items: [
-      MESSAGES.disabledNavItems.fellowshipOverview,
-      MESSAGES.disabledNavItems.gRoute,
-      MESSAGES.disabledNavItems.creatorRoute,
-      MESSAGES.disabledNavItems.allMembers,
-    ],
-  },
-];
-
 export interface ShellSidebarProps {
   activePage: RamadanPageId;
   onSelectPage: (page: RamadanPageId) => void;
   drawerOpen: boolean;
   onCloseDrawer: () => void;
+  theme?: "light" | "dark";
+  onToggleTheme?: () => void;
 }
 
 export function ShellSidebar({
@@ -94,6 +70,8 @@ export function ShellSidebar({
   onSelectPage,
   drawerOpen,
   onCloseDrawer,
+  theme,
+  onToggleTheme,
 }: ShellSidebarProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const query = searchQuery.trim().toLowerCase();
@@ -177,53 +155,39 @@ export function ShellSidebar({
             })}
           </ul>
         </div>
-
-        {/* Disabled existing Amal Admin groups */}
-        {OLD_GROUPS.map((group) => {
-          const matching = group.items.filter(
-            (name) => !query || name.toLowerCase().includes(query),
-          );
-          if (matching.length === 0) return null;
-
-          return (
-            <div key={group.groupLabel}>
-              <div className="flex items-center justify-between px-2">
-                <p className="text-xs font-semibold tracking-wider text-navy-muted uppercase">
-                  {group.groupLabel}
-                </p>
-                <span className="text-[11px] text-navy-muted">
-                  {MESSAGES.brand.disabledGroupHint}
-                </span>
-              </div>
-              <ul className="mt-1.5 space-y-1">
-                {matching.map((label) => (
-                  <li key={`${group.groupLabel}-${label}`}>
-                    <button
-                      type="button"
-                      disabled
-                      title={MESSAGES.brand.disabledGroupHint}
-                      className="flex min-h-11 w-full cursor-not-allowed items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm text-navy-muted/75 opacity-70"
-                    >
-                      <span className="truncate">{label}</span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-navy-muted">
-                        <Lock className="size-3" aria-hidden />
-                        <span>{MESSAGES.brand.disabledGroupHint}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
       </nav>
+
+      {theme && onToggleTheme ? (
+        <div className="border-t border-navy-active px-4 py-4">
+          <div className="flex min-h-11 items-center justify-between gap-3 rounded-lg bg-navy-active/60 px-3">
+            <div className="flex items-center gap-2 text-sm font-medium text-navy-fg">
+              {theme === "dark" ? (
+                <Moon className="size-4 text-teal" aria-hidden />
+              ) : (
+                <Sun className="size-4 text-gold" aria-hidden />
+              )}
+              <span>{theme === "dark" ? MESSAGES.theme.darkMode : MESSAGES.theme.lightMode}</span>
+            </div>
+            <Switch
+              checked={theme === "dark"}
+              onCheckedChange={onToggleTheme}
+              aria-label={
+                theme === "dark" ? MESSAGES.theme.switchToLight : MESSAGES.theme.switchToDark
+              }
+              className="border-navy-muted bg-navy data-[state=checked]:border-teal data-[state=checked]:bg-teal"
+            />
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 
   return (
     <>
       {/* Desktop fixed sidebar */}
-      <aside className="hidden shrink-0 lg:block">{sidebarContent}</aside>
+      <aside className="hidden shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
+        {sidebarContent}
+      </aside>
 
       {/* Mobile / tablet drawer (< 1024px) */}
       {drawerOpen ? (

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster, toast } from "@/ui";
 import {
@@ -77,6 +77,13 @@ function createDemoRuntime(): DemoRuntime {
 }
 
 export function DemoApp() {
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    try {
+      return window.localStorage.getItem("amal-theme") === "dark" ? "dark" : "light";
+    } catch {
+      return "light";
+    }
+  });
   const [runtime] = useState<DemoRuntime>(() => createDemoRuntime());
   const [role, setRole] = useState<DemoSessionRole>("super_admin");
   const [networkMode, setNetworkMode] = useState<NetworkMode>("normal");
@@ -84,6 +91,16 @@ export function DemoApp() {
   const [isSampleData, setIsSampleData] = useState(true);
   const [currentDate, setCurrentDate] = useState<Date>(() => new Date(INITIAL_CLOCK_ISO));
   const [firstDay, setFirstDay] = useState<CalendarDate>(INITIAL_FIRST_DAY);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem("amal-theme", theme);
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+  }, [theme]);
 
   const [queryClient] = useState(
     () =>
@@ -182,7 +199,12 @@ export function DemoApp() {
               <FlagsRepositoryProvider value={runtime.flagsRepo}>
                 <ContentRepositoryProvider value={runtime.contentRepo}>
                   <InsightsSourceProvider value={runtime.insightsSource}>
-                    <RamadanControlCenter />
+                    <RamadanControlCenter
+                      theme={theme}
+                      onToggleTheme={() =>
+                        setTheme((current) => (current === "light" ? "dark" : "light"))
+                      }
+                    />
                     <DemoControlPanel
                       role={role}
                       onChangeRole={handleChangeRole}
@@ -199,7 +221,7 @@ export function DemoApp() {
                       onSimulateConflict={handleSimulateConflict}
                       onResetAll={handleResetAll}
                     />
-                    <Toaster position="top-right" />
+                    <Toaster position="top-right" theme={theme} />
                   </InsightsSourceProvider>
                 </ContentRepositoryProvider>
               </FlagsRepositoryProvider>

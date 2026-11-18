@@ -77,7 +77,7 @@ export function DemoControlPanel({
     >
       <div className="flex items-center justify-between gap-2 border-b bg-navy px-4 py-2.5 text-navy-fg rounded-t-xl">
         <div className="flex items-center gap-2">
-          <Settings2 className="size-4 text-teal-soft" aria-hidden />
+          <Settings2 className="size-4 text-teal" aria-hidden />
           <span className="font-display text-sm font-semibold">Demo Control Panel</span>
           <Badge tone="neutral" className="border-gold bg-navy-active text-xs text-navy-fg">
             {dateInputVal}

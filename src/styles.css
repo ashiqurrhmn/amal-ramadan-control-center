@@ -2,12 +2,12 @@
 @import "tw-animate-css";
 
 /* ==========================================================================
-   Amal Admin theme: LIGHT ONLY.
+   Amal Admin light and dark themes.
    Layout and components follow the "Amal Admin" dashboard (see
    01_design_kit/reference_screens). Neutral surfaces and fonts come from the
    Amal website tokens. The accents (teal, gold, violet, coral) and the navy
-   sidebar come from the dashboard itself.
-   Do not add colors. If a token is missing, write the question in your report.
+   sidebar come from the dashboard itself. Dark tokens preserve the same visual
+   hierarchy while keeping text, controls, and status colors legible.
    ========================================================================== */
 
 @theme inline {
@@ -113,6 +113,47 @@
   --font-arabic-ui: "Noto Naskh Arabic", "Amiri", var(--font-body);
 }
 
+:root[data-theme="dark"] {
+  --background: #111724;
+  --foreground: #e8eaf4;
+  --card: #1b2434;
+  --card-foreground: #e8eaf4;
+  --popover: #1b2434;
+  --popover-foreground: #e8eaf4;
+  --muted: #273346;
+  --muted-foreground: #b7c1d2;
+  --secondary: #273346;
+  --secondary-foreground: #e8eaf4;
+  --accent: #183c3a;
+  --accent-foreground: #e8eaf4;
+  --border: rgba(232, 234, 244, 0.2);
+  --input: #8290a6;
+  --destructive: #f17e70;
+  --destructive-foreground: #1a1a2e;
+
+  --navy: #0e1422;
+  --navy-fg: #e8eaf4;
+  --navy-muted: #aeb9d1;
+  --navy-active: #263047;
+  --teal: #67c7b0;
+  --teal-soft: #183c3a;
+  --gold: #e1b96b;
+  --gold-soft: #3b311e;
+  --gold-deep: #f3d28f;
+  --violet: #ab9af1;
+  --coral: #ec9d87;
+  --good: #78d6a1;
+  --good-soft: #173b2d;
+  --warn: #e1b96b;
+  --warn-soft: #3b311e;
+  --bad: #f17e70;
+  --bad-soft: #422a2c;
+
+  --primary: var(--teal);
+  --primary-foreground: #102523;
+  --ring: var(--teal);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -155,6 +196,9 @@
 input.text-urdu,
 textarea.text-urdu {
   line-height: 2.2;
+}
+.recharts-legend-item-text {
+  color: var(--color-foreground) !important;
 }
 /* Placeholders stay in the Latin font so that they stay readable */
 .text-bengali::placeholder,

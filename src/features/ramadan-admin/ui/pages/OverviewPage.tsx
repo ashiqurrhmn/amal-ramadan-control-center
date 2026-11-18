@@ -431,7 +431,14 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
                       <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                       <XAxis dataKey="label" stroke="var(--color-muted-foreground)" fontSize={12} />
                       <YAxis stroke="var(--color-muted-foreground)" fontSize={12} />
-                      <Tooltip />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: "var(--color-popover)",
+                          color: "var(--color-popover-foreground)",
+                          borderColor: "var(--color-border)",
+                        }}
+                        labelStyle={{ color: "var(--color-popover-foreground)" }}
+                      />
                       <Legend />
                       <Bar
                         dataKey="sittings"

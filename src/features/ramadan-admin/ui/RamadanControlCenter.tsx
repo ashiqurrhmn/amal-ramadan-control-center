@@ -30,9 +30,15 @@ import { SuhoorIftarPage } from "./pages/SuhoorIftarPage";
 
 export interface RamadanControlCenterProps {
   initialPage?: RamadanPageId;
+  theme?: "light" | "dark";
+  onToggleTheme?: () => void;
 }
 
-export function RamadanControlCenter({ initialPage = "overview" }: RamadanControlCenterProps) {
+export function RamadanControlCenter({
+  initialPage = "overview",
+  theme,
+  onToggleTheme,
+}: RamadanControlCenterProps) {
   // Verify all 7 required host providers immediately so a missing provider throws an error naming it
   useClock();
   const session = useSession();
@@ -80,6 +86,8 @@ export function RamadanControlCenter({ initialPage = "overview" }: RamadanContro
         onSelectPage={handleRequestSelectPage}
         drawerOpen={drawerOpen}
         onCloseDrawer={() => setDrawerOpen(false)}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">

@@ -144,7 +144,14 @@ export function QuranPlanPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
                   <XAxis dataKey="dayLabel" stroke="var(--color-muted-foreground)" fontSize={11} />
                   <YAxis unit="%" stroke="var(--color-muted-foreground)" fontSize={11} />
-                  <Tooltip />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "var(--color-popover)",
+                      color: "var(--color-popover-foreground)",
+                      borderColor: "var(--color-border)",
+                    }}
+                    labelStyle={{ color: "var(--color-popover-foreground)" }}
+                  />
                   <Legend />
                   <Bar
                     dataKey="completedPct"
