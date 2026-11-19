@@ -10,3 +10,21 @@ npm run check:all
 
 Keep this project in a **local** Git repository. Do not publish it anywhere.
 Never commit a `.env` file, a key or a secret.
+
+## Local Firebase host setup
+
+The reusable module does not import Firebase. The browser host reads the Web
+app configuration from an ignored `.env.local` file with these names:
+
+```text
+VITE_FIREBASE_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN
+VITE_FIREBASE_PROJECT_ID
+VITE_FIREBASE_STORAGE_BUCKET
+VITE_FIREBASE_MESSAGING_SENDER_ID
+VITE_FIREBASE_APP_ID
+VITE_FIREBASE_MEASUREMENT_ID (optional)
+```
+
+Use only the approved integration project. Never commit the values or the
+`.env.local` file.
