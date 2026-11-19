@@ -17,6 +17,7 @@ The reusable module does not import Firebase. The browser host reads the Web
 app configuration from an ignored `.env.local` file with these names:
 
 ```text
+VITE_USE_FIREBASE=true
 VITE_FIREBASE_API_KEY
 VITE_FIREBASE_AUTH_DOMAIN
 VITE_FIREBASE_PROJECT_ID
@@ -28,3 +29,8 @@ VITE_FIREBASE_MEASUREMENT_ID (optional)
 
 Use only the approved integration project. Never commit the values or the
 `.env.local` file.
+
+With Firebase host mode enabled, email/password sign-in and the Schedule and
+Feature Flags pages use Firestore. Content and Insights remain clearly marked
+sample data until their repositories are integrated in a later step. Without
+`VITE_USE_FIREBASE=true`, the standalone demo continues to run.
