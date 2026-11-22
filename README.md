@@ -34,3 +34,17 @@ With Firebase host mode enabled, email/password sign-in and the Schedule and
 Feature Flags pages use Firestore. Content and Insights remain clearly marked
 sample data until their repositories are integrated in a later step. Without
 `VITE_USE_FIREBASE=true`, the standalone demo continues to run.
+
+## Content item Sheet import
+
+In Google Sheets, create one header row with `type` and `title` columns. Optional
+columns are `body`, `arabic`, `transliteration`, `translation`, `target`,
+`source`, and `title_bn`, `body_bn`, `translation_bn` (likewise `_ur` and `_ar`).
+Valid types are `deed`, `counter`, `nightDeed`, `dua`, and `info`. A counter needs
+an integer `target`; a dua needs `arabic`; an info card needs `body`.
+
+Use **File → Download → Comma Separated Values (.csv)** in Google Sheets. Open a
+content draft, select a part, choose **Import Google Sheet CSV**, then select a
+row and **Fill new item from row**. The form is filled locally for review; save
+the draft separately. In Firebase host mode, Content still uses sample storage
+and is not connected to Firestore.

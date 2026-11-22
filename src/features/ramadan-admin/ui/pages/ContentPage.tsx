@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Trash2,
   Undo2,
+  Upload,
   X,
 } from "lucide-react";
 import {
@@ -64,6 +65,7 @@ import {
   validateRamadanContent,
 } from "../../logic/contentLogic";
 import { contentItemSchema, contentPartSchema } from "../../logic/contentSchema";
+import { parseContentSheet, type SheetItemRow } from "../../logic/contentSheetImport";
 import {
   allowedActions,
   validateReviewDecision,
@@ -146,6 +148,10 @@ export function ContentPage({ onUnsavedChange }: ContentPageProps) {
   const [rollbackTargetVersion, setRollbackTargetVersion] = useState<number | null>(null);
   const [diffComparedVersion, setDiffComparedVersion] = useState<PublishedContent | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [sheetRows, setSheetRows] = useState<SheetItemRow[]>([]);
+  const [sheetRowIndex, setSheetRowIndex] = useState(0);
+  const [sheetError, setSheetError] = useState<string | null>(null);
+  const [sheetFileName, setSheetFileName] = useState("");
 
   const published = publishedQuery.data;
   const draft = draftQuery.data ?? null;
@@ -328,6 +334,44 @@ export function ContentPage({ onUnsavedChange }: ContentPageProps) {
     });
     setSelectedItemId(newId);
     toast.success(`Added placeholder item ${newId}`);
+  };
+
+  const handleSheetFile = async (file: File | undefined) => {
+    setSheetRows([]);
+    setSheetError(null);
+    setSheetFileName("");
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+      setSheetError("Download the Google Sheet as CSV, then choose that .csv file.");
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      setSheetError("The CSV file must be smaller than 1 MB.");
+      return;
+    }
+    try {
+      const rows = parseContentSheet(await file.text());
+      setSheetRows(rows);
+      setSheetRowIndex(0);
+      setSheetFileName(file.name);
+    } catch (error) {
+      setSheetError(error instanceof Error ? error.message : "Could not read the sheet.");
+    }
+  };
+
+  const handleAddSheetItem = () => {
+    const row = sheetRows[sheetRowIndex];
+    if (!isEditable || !row || currentPart.items.length >= 30) return;
+    const newId = generateNextItemId(activePart, effectiveContent, published.content, usedIds);
+    setUsedIds((prev) => [...prev, newId]);
+    applyWorkingEdit((next) => {
+      next.parts[activePart].items.push({ ...structuredClone(row.item), id: newId });
+      return next;
+    });
+    setSelectedItemId(newId);
+    toast.success(
+      `Filled new item ${newId} from sheet row ${row.sheetRow}. Review and save the draft.`,
+    );
   };
 
   const handleMoveItem = (itemId: string, direction: -1 | 1) => {
@@ -814,6 +858,21 @@ export function ContentPage({ onUnsavedChange }: ContentPageProps) {
           </TabsList>
 
           <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-card px-3 text-xs font-medium text-foreground hover:bg-accent has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+              <Upload className="size-4" aria-hidden />
+              Import Google Sheet CSV
+              <input
+                className="sr-only"
+                type="file"
+                accept=".csv,text/csv"
+                disabled={!isEditable || currentPart.items.length >= 30}
+                aria-label="Import Google Sheet CSV"
+                onChange={(event) => {
+                  void handleSheetFile(event.target.files?.[0]);
+                  event.target.value = "";
+                }}
+              />
+            </label>
             <Button
               type="button"
               variant="outline"
@@ -834,6 +893,50 @@ export function ContentPage({ onUnsavedChange }: ContentPageProps) {
             </Button>
           </div>
         </div>
+
+        {sheetError ? (
+          <Alert tone="bad" className="mt-3">
+            {sheetError}
+          </Alert>
+        ) : null}
+        {sheetRows.length > 0 ? (
+          <Card className="mt-4">
+            <CardHeader>
+              <CardTitle>Choose an item from {sheetFileName}</CardTitle>
+              <CardDescription>
+                {sheetRows.length} valid rows. Each row fills one new item in the selected part.
+                Review it before saving the draft. No item is published by import.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap items-end gap-3">
+              <div className="min-w-48 flex-1 space-y-1.5">
+                <Label htmlFor="sheet-item-row">Sheet row</Label>
+                <select
+                  id="sheet-item-row"
+                  value={sheetRowIndex}
+                  onChange={(event) => setSheetRowIndex(Number(event.target.value))}
+                  className="flex h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground"
+                >
+                  {sheetRows.map((row, index) => (
+                    <option key={row.sheetRow} value={index}>
+                      Row {row.sheetRow}: {row.item.title} ({row.item.type})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <Button
+                type="button"
+                onClick={handleAddSheetItem}
+                disabled={!isEditable || currentPart.items.length >= 30}
+              >
+                Fill new item from row
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setSheetRows([])}>
+                Clear import
+              </Button>
+            </CardContent>
+          </Card>
+        ) : null}
 
         {/* Collapsible Part Header 4-language editor */}
         {partHeaderOpen ? (
