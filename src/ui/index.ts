@@ -50,3 +50,4 @@ export {
   SectionHeading,
 } from "@/components/dashboard/parts";
 export { toast } from "sonner";
+export { readXlsxRows } from "./readSpreadsheet";

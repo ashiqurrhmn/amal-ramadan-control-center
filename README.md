@@ -43,8 +43,9 @@ columns are `body`, `arabic`, `transliteration`, `translation`, `target`,
 Valid types are `deed`, `counter`, `nightDeed`, `dua`, and `info`. A counter needs
 an integer `target`; a dua needs `arabic`; an info card needs `body`.
 
-Use **File → Download → Comma Separated Values (.csv)** in Google Sheets. Open a
-content draft, select a part, choose **Import Google Sheet CSV**, then select a
+Use **File → Download → Microsoft Excel (.xlsx)** in Google Sheets (CSV also works).
+The importer reads the first worksheet. Open a content draft, select a part,
+choose **Import Google Sheet (.xlsx or .csv)**, then select a
 row and **Fill new item from row**. The form is filled locally for review; save
 the draft separately. In Firebase host mode, Content still uses sample storage
 and is not connected to Firestore.

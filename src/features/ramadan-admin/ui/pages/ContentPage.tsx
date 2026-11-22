@@ -32,6 +32,7 @@ import {
   Label,
   LOCALES,
   localeTextProps,
+  readXlsxRows,
   StatusPill,
   Table,
   TableBody,
@@ -65,7 +66,11 @@ import {
   validateRamadanContent,
 } from "../../logic/contentLogic";
 import { contentItemSchema, contentPartSchema } from "../../logic/contentSchema";
-import { parseContentSheet, type SheetItemRow } from "../../logic/contentSheetImport";
+import {
+  parseContentSheet,
+  parseContentSheetRows,
+  type SheetItemRow,
+} from "../../logic/contentSheetImport";
 import {
   allowedActions,
   validateReviewDecision,
@@ -341,16 +346,20 @@ export function ContentPage({ onUnsavedChange }: ContentPageProps) {
     setSheetError(null);
     setSheetFileName("");
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".csv")) {
-      setSheetError("Download the Google Sheet as CSV, then choose that .csv file.");
+    const isCsv = file.name.toLowerCase().endsWith(".csv");
+    const isXlsx = file.name.toLowerCase().endsWith(".xlsx");
+    if (!isCsv && !isXlsx) {
+      setSheetError("Choose a .xlsx or .csv file downloaded from Google Sheets.");
       return;
     }
-    if (file.size > 1024 * 1024) {
-      setSheetError("The CSV file must be smaller than 1 MB.");
+    if (file.size > 5 * 1024 * 1024) {
+      setSheetError("The spreadsheet must be smaller than 5 MB.");
       return;
     }
     try {
-      const rows = parseContentSheet(await file.text());
+      const rows = isXlsx
+        ? parseContentSheetRows(await readXlsxRows(file))
+        : parseContentSheet(await file.text());
       setSheetRows(rows);
       setSheetRowIndex(0);
       setSheetFileName(file.name);
@@ -860,13 +869,13 @@ export function ContentPage({ onUnsavedChange }: ContentPageProps) {
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-card px-3 text-xs font-medium text-foreground hover:bg-accent has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
               <Upload className="size-4" aria-hidden />
-              Import Google Sheet CSV
+              Import Google Sheet (.xlsx or .csv)
               <input
                 className="sr-only"
                 type="file"
-                accept=".csv,text/csv"
+                accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
                 disabled={!isEditable || currentPart.items.length >= 30}
-                aria-label="Import Google Sheet CSV"
+                aria-label="Import Google Sheet (.xlsx or .csv)"
                 onChange={(event) => {
                   void handleSheetFile(event.target.files?.[0]);
                   event.target.value = "";

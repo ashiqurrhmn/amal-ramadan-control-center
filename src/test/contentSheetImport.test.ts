@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { parseContentSheet } from "@/features/ramadan-admin/logic/contentSheetImport";
+import {
+  parseContentSheet,
+  parseContentSheetRows,
+} from "@/features/ramadan-admin/logic/contentSheetImport";
 
 describe("Google Sheet CSV content import", () => {
   it("maps a quoted multilingual row into item form values", () => {
@@ -31,5 +34,13 @@ describe("Google Sheet CSV content import", () => {
     expect(() => parseContentSheet('type,title\ndeed,"unclosed')).toThrow(
       "CSV has an unclosed quoted cell.",
     );
+  });
+
+  it("maps typed XLSX cells, including numeric targets and empty trailing cells", () => {
+    const rows = parseContentSheetRows([
+      ["type", "title", "target", "title_bn"],
+      ["counter", "Dhikr", 33, null],
+    ]);
+    expect(rows[0].item).toMatchObject({ type: "counter", title: "Dhikr", target: 33 });
   });
 });

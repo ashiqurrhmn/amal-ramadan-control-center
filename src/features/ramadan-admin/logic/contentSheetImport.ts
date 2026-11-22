@@ -66,7 +66,14 @@ function parseCsv(text: string): string[][] {
 }
 
 export function parseContentSheet(text: string): SheetItemRow[] {
-  const rows = parseCsv(text);
+  return parseContentSheetRows(parseCsv(text));
+}
+
+/** Accepts the first worksheet returned by the host's XLSX reader. */
+export function parseContentSheetRows(sheetRows: readonly (readonly unknown[])[]): SheetItemRow[] {
+  const rows = sheetRows.map((row) =>
+    row.map((value) => (value === null || value === undefined ? "" : String(value))),
+  );
   if (rows.length < 2) throw new Error("The sheet needs a header and at least one item row.");
 
   const headers = rows[0].map((header) => header.trim().toLowerCase());
@@ -83,7 +90,7 @@ export function parseContentSheet(text: string): SheetItemRow[] {
   for (let rowIndex = 1; rowIndex < rows.length; rowIndex += 1) {
     const cells = rows[rowIndex];
     if (cells.every((cell) => cell.trim() === "")) continue;
-    if (cells.length !== headers.length) {
+    if (cells.length > headers.length && cells.slice(headers.length).some((cell) => cell.trim())) {
       throw new Error(
         `Sheet row ${rowIndex + 1} has ${cells.length} cells; expected ${headers.length}.`,
       );
