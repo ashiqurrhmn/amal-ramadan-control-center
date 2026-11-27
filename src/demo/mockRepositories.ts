@@ -21,6 +21,10 @@ import {
   type ScheduleHistoryEntry,
   type ScheduleRepository,
 } from "@/features/ramadan-admin/contracts";
+import type {
+  DemoClockFlagState,
+  DemoClockRepository,
+} from "@/features/ramadan-admin/extensionContracts";
 import { parseCalendarDate } from "@/features/ramadan-admin/logic/scheduleLogic";
 import { validateReviewDecision } from "@/features/ramadan-admin/logic/workflowLogic";
 
@@ -237,11 +241,13 @@ export class MockScheduleRepository implements ScheduleRepository {
  */
 export class MockFlagsRepository implements FlagsRepository {
   private flags: FeatureFlags;
+  private demoClockEnabled: boolean;
   private readonly controls: SimulationControls;
 
   constructor(controls: SimulationControls) {
     this.controls = controls;
     this.flags = this.createInitialFlags();
+    this.demoClockEnabled = true;
   }
 
   private createInitialFlags(): FeatureFlags {
@@ -258,6 +264,7 @@ export class MockFlagsRepository implements FlagsRepository {
 
   reset(): void {
     this.flags = this.createInitialFlags();
+    this.demoClockEnabled = true;
   }
 
   simulateExternalEdit(): FeatureFlags {
@@ -290,6 +297,53 @@ export class MockFlagsRepository implements FlagsRepository {
       updatedByName: actor,
     };
     return structuredClone(this.flags);
+  }
+
+  async getDemoClock(): Promise<DemoClockFlagState> {
+    await applySimulationGuards(this.controls, false);
+    return {
+      demoClockEnabled: this.demoClockEnabled,
+      version: this.flags.version,
+      updatedAt: this.flags.updatedAt,
+      updatedByName: this.flags.updatedByName,
+    };
+  }
+
+  async updateDemoClock(
+    demoClockEnabled: boolean,
+    expectedVersion: number,
+  ): Promise<DemoClockFlagState> {
+    await applySimulationGuards(this.controls, true);
+    if (expectedVersion !== this.flags.version) {
+      throw new ConflictError(this.flags.version);
+    }
+    const actor = this.controls.getSession()?.displayName ?? "Admin Example";
+    const nowIso = this.controls.getClock().now().toISOString();
+    this.demoClockEnabled = demoClockEnabled;
+    this.flags = {
+      ...this.flags,
+      version: this.flags.version + 1,
+      updatedAt: nowIso,
+      updatedByName: actor,
+    };
+    return {
+      demoClockEnabled: this.demoClockEnabled,
+      version: this.flags.version,
+      updatedAt: this.flags.updatedAt,
+      updatedByName: this.flags.updatedByName,
+    };
+  }
+}
+
+export class MockDemoClockRepository implements DemoClockRepository {
+  constructor(private readonly flagsRepo: MockFlagsRepository) {}
+
+  get(): Promise<DemoClockFlagState> {
+    return this.flagsRepo.getDemoClock();
+  }
+
+  update(demoClockEnabled: boolean, expectedVersion: number): Promise<DemoClockFlagState> {
+    return this.flagsRepo.updateDemoClock(demoClockEnabled, expectedVersion);
   }
 }
 

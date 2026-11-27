@@ -18,6 +18,7 @@ import {
   ClockProvider,
   ContentRepositoryProvider,
   DataSourceProvider,
+  DemoClockRepositoryProvider,
   FlagsRepositoryProvider,
   InsightsSourceProvider,
   RamadanControlCenter,
@@ -31,7 +32,7 @@ import { SyntheticInsightsSource } from "@/demo/syntheticInsights";
 import { observeAdminSession, signInToDashboard, signOutOfDashboard } from "./auth";
 import { getFirebaseServices } from "./client";
 import { FirebaseConfigurationError } from "./config";
-import { FirebaseFlagsRepository } from "./flagsRepository";
+import { FirebaseDemoClockRepository, FirebaseFlagsRepository } from "./flagsRepository";
 import { FirebaseScheduleRepository } from "./scheduleRepository";
 
 type Theme = "light" | "dark";
@@ -195,6 +196,7 @@ function FirebaseDashboardRuntime({
     return {
       schedule: new FirebaseScheduleRepository(context),
       flags: new FirebaseFlagsRepository(context),
+      demoClock: new FirebaseDemoClockRepository(context),
       content: new MockContentRepository(sampleControls),
       insights: new SyntheticInsightsSource(sampleControls),
     };
@@ -217,28 +219,30 @@ function FirebaseDashboardRuntime({
           <DataSourceProvider value={{ isSample: false }}>
             <ScheduleRepositoryProvider value={repositories.schedule}>
               <FlagsRepositoryProvider value={repositories.flags}>
-                <ContentRepositoryProvider value={repositories.content}>
-                  <InsightsSourceProvider value={repositories.insights}>
-                    <RamadanControlCenter theme={theme} onToggleTheme={toggleTheme} />
-                    <aside className="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2 rounded-xl border bg-card p-3 text-xs text-card-foreground shadow-lg sm:flex-row sm:items-center">
-                      <p>
-                        Schedule and flags use Firebase. Content and insights are sample data in
-                        this step.
-                      </p>
-                      <Button
-                        className="shrink-0"
-                        type="button"
-                        size="sm"
-                        variant="outline"
-                        disabled={isSigningOut}
-                        onClick={() => void handleSignOut()}
-                      >
-                        {isSigningOut ? "Signing out..." : "Sign out"}
-                      </Button>
-                    </aside>
-                    <Toaster position="top-right" theme={theme} />
-                  </InsightsSourceProvider>
-                </ContentRepositoryProvider>
+                <DemoClockRepositoryProvider value={repositories.demoClock}>
+                  <ContentRepositoryProvider value={repositories.content}>
+                    <InsightsSourceProvider value={repositories.insights}>
+                      <RamadanControlCenter theme={theme} onToggleTheme={toggleTheme} />
+                      <aside className="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2 rounded-xl border bg-card p-3 text-xs text-card-foreground shadow-lg sm:flex-row sm:items-center">
+                        <p>
+                          Schedule and flags use Firebase. Content and insights are sample data in
+                          this step.
+                        </p>
+                        <Button
+                          className="shrink-0"
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          disabled={isSigningOut}
+                          onClick={() => void handleSignOut()}
+                        >
+                          {isSigningOut ? "Signing out..." : "Sign out"}
+                        </Button>
+                      </aside>
+                      <Toaster position="top-right" theme={theme} />
+                    </InsightsSourceProvider>
+                  </ContentRepositoryProvider>
+                </DemoClockRepositoryProvider>
               </FlagsRepositoryProvider>
             </ScheduleRepositoryProvider>
           </DataSourceProvider>

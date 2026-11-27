@@ -6,6 +6,7 @@ import {
   ClockProvider,
   ContentRepositoryProvider,
   DataSourceProvider,
+  DemoClockRepositoryProvider,
   FlagsRepositoryProvider,
   InsightsSourceProvider,
   RamadanControlCenter,
@@ -20,6 +21,7 @@ import {
   DEMO_SESSIONS,
   DemoClock,
   MockContentRepository,
+  MockDemoClockRepository,
   MockFlagsRepository,
   MockScheduleRepository,
 } from "@/demo/mockRepositories";
@@ -38,6 +40,7 @@ function renderControlCenterWithSession(
   };
   const scheduleRepo = new MockScheduleRepository(controls);
   const flagsRepo = new MockFlagsRepository(controls);
+  const demoClockRepo = new MockDemoClockRepository(flagsRepo);
   const contentRepo = new MockContentRepository(controls);
   const insightsSource = new SyntheticInsightsSource(controls);
 
@@ -52,11 +55,13 @@ function renderControlCenterWithSession(
           <DataSourceProvider value={{ isSample: true }}>
             <ScheduleRepositoryProvider value={scheduleRepo}>
               <FlagsRepositoryProvider value={flagsRepo}>
-                <ContentRepositoryProvider value={contentRepo}>
-                  <InsightsSourceProvider value={insightsSource}>
-                    <RamadanControlCenter initialPage={initialPage} />
-                  </InsightsSourceProvider>
-                </ContentRepositoryProvider>
+                <DemoClockRepositoryProvider value={demoClockRepo}>
+                  <ContentRepositoryProvider value={contentRepo}>
+                    <InsightsSourceProvider value={insightsSource}>
+                      <RamadanControlCenter initialPage={initialPage} />
+                    </InsightsSourceProvider>
+                  </ContentRepositoryProvider>
+                </DemoClockRepositoryProvider>
               </FlagsRepositoryProvider>
             </ScheduleRepositoryProvider>
           </DataSourceProvider>
@@ -92,6 +97,29 @@ describe("widgets and accessibility behavior", () => {
         screen.getByRole("heading", { name: /Turn off the Ramadan module\?/i }),
       ).toBeInTheDocument();
     });
+  });
+
+  it("asks for confirmation before switching Demo Clock off into Real Live User Mode", async () => {
+    const user = userEvent.setup();
+    renderControlCenterWithSession(DEMO_SESSIONS.super_admin, "flags");
+
+    const demoClockSwitch = await screen.findByRole("switch", {
+      name: /Demo Clock \/ Time Machine/i,
+    });
+    expect(demoClockSwitch).toHaveAttribute("aria-checked", "true");
+
+    await user.click(demoClockSwitch);
+
+    expect(
+      await screen.findByRole("heading", { name: /Switch app to Real Live User Mode\?/i }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /Switch to Live Mode/i }));
+
+    await waitFor(() => {
+      expect(demoClockSwitch).toHaveAttribute("aria-checked", "false");
+    });
+    expect(screen.getByText("Real Live User Mode")).toBeInTheDocument();
   });
 
   it("renders Urdu and Arabic inputs with right-to-left direction and script classes", () => {

@@ -5,6 +5,6 @@ export {
   signInToDashboard,
   signOutOfDashboard,
 } from "./auth";
-export { FirebaseFlagsRepository } from "./flagsRepository";
+export { FirebaseDemoClockRepository, FirebaseFlagsRepository } from "./flagsRepository";
 export { FirebaseScheduleRepository } from "./scheduleRepository";
 export type { FirebaseRepositoryContext } from "./repositorySupport";

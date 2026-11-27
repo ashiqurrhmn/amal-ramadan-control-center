@@ -7,6 +7,7 @@ import {
   type AdminSession,
 } from "@/features/ramadan-admin";
 import {
+  parseDemoClockFlag,
   parseFeatureFlags,
   parseSchedule,
   parseScheduleHistoryEntry,
@@ -69,6 +70,36 @@ describe("Firebase repository support", () => {
         resultingVersion: 2,
       }).id,
     ).toBe("history-1");
+  });
+
+  it("parses demoClockEnabled and defaults legacy flag documents to true", () => {
+    const withLiveMode = {
+      moduleEnabled: true,
+      demoClockEnabled: false,
+      khatmEnabled: true,
+      timesEnabled: true,
+      partsEnabled: true,
+      version: 3,
+      updatedAt: "2026-11-28T02:15:00Z",
+      updatedByName: "Admin Example",
+    };
+
+    expect(parseFeatureFlags(withLiveMode).version).toBe(3);
+    expect(parseDemoClockFlag(withLiveMode)).toMatchObject({
+      demoClockEnabled: false,
+      version: 3,
+    });
+
+    const legacyDoc = {
+      moduleEnabled: true,
+      khatmEnabled: true,
+      timesEnabled: true,
+      partsEnabled: true,
+      version: 1,
+      updatedAt: "2026-11-19T10:00:00Z",
+      updatedByName: "Admin Example",
+    };
+    expect(parseDemoClockFlag(legacyDoc).demoClockEnabled).toBe(true);
   });
 
   it("requires the super admin role before repository access", () => {

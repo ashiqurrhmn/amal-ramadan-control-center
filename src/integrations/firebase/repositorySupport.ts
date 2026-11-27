@@ -7,6 +7,7 @@ import {
   NetworkError,
   type AdminSession,
   type Clock,
+  type DemoClockFlagState,
   type FeatureFlags,
   type RamadanSchedule,
   type ScheduleHistoryEntry,
@@ -35,6 +36,7 @@ const scheduleSchema = z
 const flagsSchema = z
   .object({
     moduleEnabled: z.boolean(),
+    demoClockEnabled: z.boolean().optional(),
     khatmEnabled: z.boolean(),
     timesEnabled: z.boolean(),
     partsEnabled: z.boolean(),
@@ -68,7 +70,37 @@ export function parseFeatureFlags(data: unknown): FeatureFlags {
   if (!parsed.success) {
     throw new NetworkError("The saved Ramadan feature flags are invalid.");
   }
-  return parsed.data;
+  const {
+    moduleEnabled,
+    khatmEnabled,
+    timesEnabled,
+    partsEnabled,
+    version,
+    updatedAt,
+    updatedByName,
+  } = parsed.data;
+  return {
+    moduleEnabled,
+    khatmEnabled,
+    timesEnabled,
+    partsEnabled,
+    version,
+    updatedAt,
+    updatedByName,
+  };
+}
+
+export function parseDemoClockFlag(data: unknown): DemoClockFlagState {
+  const parsed = flagsSchema.safeParse(data);
+  if (!parsed.success) {
+    throw new NetworkError("The saved Ramadan feature flags are invalid.");
+  }
+  return {
+    demoClockEnabled: parsed.data.demoClockEnabled ?? true,
+    version: parsed.data.version,
+    updatedAt: parsed.data.updatedAt,
+    updatedByName: parsed.data.updatedByName,
+  };
 }
 
 export function parseScheduleHistoryEntry(id: string, data: unknown): ScheduleHistoryEntry {

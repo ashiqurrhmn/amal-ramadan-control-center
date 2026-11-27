@@ -29,6 +29,7 @@ import { countEffectiveFeatures } from "../../logic/flagsLogic";
 import { computeSchedulePreview, toCalendarDate } from "../../logic/scheduleLogic";
 import { MESSAGES } from "../../messages";
 import {
+  useDemoClockQuery,
   useDraftContentQuery,
   useFlagsQuery,
   useOverviewStatsQuery,
@@ -66,6 +67,7 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
 
   const scheduleQuery = useScheduleQuery();
   const flagsQuery = useFlagsQuery();
+  const demoClockQuery = useDemoClockQuery();
   const publishedQuery = usePublishedContentQuery();
   const draftQuery = useDraftContentQuery();
   const statsQuery = useOverviewStatsQuery(period);
@@ -171,6 +173,14 @@ export function OverviewPage({ onNavigate }: OverviewPageProps) {
       attentionItems.push({
         id: "parts-off",
         text: `${MESSAGES.overview.attentionFeatureOffPrefix} ${MESSAGES.flags.items.partsEnabled.name}`,
+        targetPage: "flags",
+        actionLabel: MESSAGES.pages.flags.label,
+      });
+    }
+    if (demoClockQuery.data?.demoClockEnabled) {
+      attentionItems.push({
+        id: "demo-clock-on",
+        text: MESSAGES.overview.attentionDemoClockOn,
         targetPage: "flags",
         actionLabel: MESSAGES.pages.flags.label,
       });

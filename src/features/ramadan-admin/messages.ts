@@ -92,6 +92,8 @@ export const MESSAGES = {
     attentionStartingSoonPrefix: "Ramadan starts in",
     attentionStartingSoonSuffix: "days — verify schedule and published content.",
     attentionModuleOff: "The Ramadan master module switch is currently turned OFF.",
+    attentionDemoClockOn:
+      "Demo Clock / Time Machine is currently ON (Testing / Demo Mode). Turn it off before releasing to live users.",
     attentionFeatureOffPrefix: "Feature flag is turned off:",
     kpiRamadanToday: "Ramadan today",
     kpiCurrentPart: "Current part",
@@ -174,6 +176,27 @@ export const MESSAGES = {
     confirmMasterOffBody:
       "Turning off the master Ramadan module hides the entire Ramadan experience (Quran plan, Suhoor & Iftar alerts, and the three parts) for every user immediately.",
     confirmMasterOffButton: "Turn module off",
+    demoClock: {
+      cardTitle: "Operational mode (Demo Clock / Time Machine)",
+      cardSubtitle: "Switches the mobile app between Testing / Demo Mode and Real Live User Mode.",
+      switchName: "Demo Clock / Time Machine",
+      description:
+        "When ON, the floating Time Machine button, mock city presets, manual weather previews, and Khatm Mark as read buttons remain active. When OFF, the app immediately locks to live device time, live GPS, live weather/sky, and hides Mark as read.",
+      modeDemo: "Testing / Demo Mode",
+      modeLive: "Real Live User Mode",
+      liveEffectsTitle: "When Demo Clock is OFF (Real Live User Mode):",
+      liveEffects: [
+        "System time locks strictly to the device clock (fake jumps and time-lapse disabled).",
+        "Mock location presets are disabled and live device GPS drives prayer times, weather, and sky astronomy.",
+        "Manual Weather Visual Modes and simulated offline toggles are cleared and hidden.",
+        "Sky scene runs live Sun/Moon astronomy with debug HUD and approximate overrides off.",
+        "Mark as read buttons are hidden across Khatm cards, SVG Mushaf reader, and Continuous reader.",
+      ],
+      confirmLiveModeTitle: "Switch app to Real Live User Mode?",
+      confirmLiveModeBody:
+        "Turning Demo Clock off immediately hides the Time Machine button, switches all users to live device time, GPS, weather, and sky astronomy, and hides Mark as read buttons across Khatm sittings and Mushaf readers.",
+      confirmLiveModeButton: "Switch to Live Mode",
+    },
     items: {
       moduleEnabled: {
         name: "Ramadan module (Master switch)",
