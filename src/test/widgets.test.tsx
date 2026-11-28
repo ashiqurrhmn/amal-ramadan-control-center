@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   ClockProvider,
   ContentRepositoryProvider,
@@ -77,6 +77,21 @@ function renderControlCenterWithSession(
 }
 
 describe("widgets and accessibility behavior", () => {
+  beforeAll(() => {
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    );
+  });
+
+  afterAll(() => {
+    vi.unstubAllGlobals();
+  });
+
   it("shows Forbidden for an account with the member role and Sign in required when signed out", () => {
     const { unmount } = renderControlCenterWithSession(DEMO_SESSIONS.member);
     expect(screen.getByRole("heading", { name: /Forbidden/i })).toBeInTheDocument();
@@ -143,6 +158,22 @@ describe("widgets and accessibility behavior", () => {
     await user.click(screen.getByRole("button", { name: /Save edition/i }));
 
     expect(await screen.findByText("Shemerly Egypt")).toBeInTheDocument();
+  });
+
+  it("displays dynamic 1–30 day Khatm plan analytics without hardcoded 150 denominator", async () => {
+    const user = userEvent.setup();
+    renderControlCenterWithSession(DEMO_SESSIONS.super_admin, "quran-plan");
+
+    expect(await screen.findByText(/Dynamic Quran Khatm structure/i)).toBeInTheDocument();
+    expect(screen.getByText("3 : 1 : 3 : 1 : 2")).toBeInTheDocument();
+    expect(screen.getByText("26 days → 130 total sittings")).toBeInTheDocument();
+    expect(screen.queryByText("150 / 150 sittings")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "15 days" }));
+    expect(screen.getByText("15 days → 75 total sittings")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "7 days" }));
+    expect(screen.getByText("7 days → 35 total sittings")).toBeInTheDocument();
   });
 
   it("renders Urdu and Arabic inputs with right-to-left direction and script classes", () => {

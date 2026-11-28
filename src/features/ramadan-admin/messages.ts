@@ -42,7 +42,7 @@ export const MESSAGES = {
       id: "quran-plan",
       label: "Quran plan",
       title: "Quran Plan Statistics",
-      meta: "30-day Khatm plan completion by day and prayer sitting",
+      meta: "Dynamic 1–30 day Khatm plan (default 26 days) completion by day and prayer sitting",
     },
     suhoorIftar: {
       id: "suhoor-iftar",
@@ -209,8 +209,9 @@ export const MESSAGES = {
         description: "Controls whether the Ramadan module appears in the Amal app at all.",
       },
       khatmEnabled: {
-        name: "30-day Quran plan",
-        description: "Five daily reading sittings mapped across 30 days and 604 pages.",
+        name: "Quran Khatm plan (1–30 days)",
+        description:
+          "Dynamic 1 to 30 day Khatm plan (default 26 days) with five daily prayer sittings across 604 pages.",
       },
       timesEnabled: {
         name: "Suhoor and Iftar times & alerts",
@@ -308,21 +309,28 @@ export const MESSAGES = {
   },
   quranPlan: {
     flagOffNotice:
-      "Notice: The 30-day Quran plan feature flag is currently OFF (or the master module is disabled). Users cannot see this feature in the app.",
-    fixedPlanTitle: "Fixed Quran Khatm structure",
-    fixedPlanBody:
-      "30 days · 5 sittings a day (one per prayer) · 150 sittings total · 604 pages · 6,236 verses. This plan structure is fixed in the mobile app and is not editable from the dashboard.",
+      "Notice: The Quran Khatm plan feature flag is currently OFF (or the master module is disabled). Users cannot see this feature in the app.",
+    liveModeEventsNotice:
+      "Real Live User Mode is active (Demo Clock OFF): manual Mark as read buttons are hidden in the mobile app, so no new manual sittingCompleted events are emitted.",
+    dynamicPlanTitle: "Dynamic Quran Khatm structure (1–30 days)",
+    dynamicPlanBody:
+      "Users pick any plan length from 1 to 30 days (default 26 days). Each day has 5 sittings distributed in a 3 : 1 : 3 : 1 : 2 page ratio (Fajr : Dhuhr : Asr : Maghrib : Isha), totaling targetDays × 5 sittings across 604 pages and 6,236 verses — never a fixed 150-sitting denominator.",
+    durationReferenceTitle: "Plan duration & 3:1:3:1:2 ratio calculator",
+    durationReferenceSubtitle:
+      "Preview total sittings (targetDays × 5) and approximate daily pages per prayer slot for any 1–30 day target.",
     kpiOnTrack: "Users on track",
-    kpiOnTrackNote: "Maintaining daily sitting pace",
+    kpiOnTrackNote: "Maintaining daily sitting pace for their chosen plan",
     kpiKhatmsCompleted: "Khatms completed",
-    kpiKhatmsNote: "Finished all 30 days (150 sittings)",
+    kpiKhatmsBadge: "100% of user plan",
+    kpiKhatmsNote: "Finished all targetDays × 5 sittings of their selected plan",
     kpiCatchUpShare: "Late (catch-up) sittings",
     kpiCatchUpNote: "Share of completed sittings finished after their day",
-    byDayChartTitle: "Share of users completing each Ramadan day (Days 1 to 30)",
+    byDayChartTitle: "Share of users completing each plan day",
     byDayChartSubtitle:
-      "Proportion of active participants who finished all five sittings of each day",
+      "Proportion of active participants who finished all five sittings of each day (up to 30 days)",
     byPrayerTitle: "Completion share by daily prayer sitting",
-    byPrayerSubtitle: "Share of sittings completed for each of the five daily prayer windows",
+    byPrayerSubtitle:
+      "Share of sittings completed across the five daily prayer windows (3:1:3:1:2 page ratio)",
     prayers: {
       fajr: "Fajr sitting",
       dhuhr: "Dhuhr sitting",
