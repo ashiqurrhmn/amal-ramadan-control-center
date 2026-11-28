@@ -6,6 +6,12 @@ import type {
   ReviewDecision,
   ScheduleChange,
 } from "../contracts";
+import type { MushafCatalogEntry } from "../extensionContracts";
+import {
+  useDemoClockRepository,
+  useMushafCatalogRepository,
+  useUserInspectorRepository,
+} from "./extensionProviders";
 import {
   useContentRepository,
   useFlagsRepository,
@@ -17,6 +23,7 @@ export const QUERY_KEYS = {
   schedule: ["ramadan", "schedule"] as const,
   scheduleHistory: ["ramadan", "schedule", "history"] as const,
   flags: ["ramadan", "flags"] as const,
+  demoClock: ["ramadan", "flags", "demo-clock"] as const,
   publishedContent: ["ramadan", "content", "published"] as const,
   draftContent: ["ramadan", "content", "draft"] as const,
   contentVersions: ["ramadan", "content", "versions"] as const,
@@ -24,6 +31,9 @@ export const QUERY_KEYS = {
   quranPlanStats: ["ramadan", "insights", "quran-plan"] as const,
   alertStats: ["ramadan", "insights", "alerts"] as const,
   partsStats: ["ramadan", "insights", "parts"] as const,
+  mushafCatalog: ["ramadan", "mushaf-catalog"] as const,
+  recentUsers: ["ramadan", "users", "recent"] as const,
+  userInspector: (uid: string) => ["ramadan", "users", "inspect", uid] as const,
 };
 
 export function useScheduleQuery() {
@@ -76,6 +86,44 @@ export function useUpdateFlagsMutation() {
       repo.update(values, expectedVersion),
     onSuccess: (updated) => {
       queryClient.setQueryData(QUERY_KEYS.flags, updated);
+      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.demoClock });
+    },
+  });
+}
+
+export function useDemoClockQuery() {
+  const repo = useDemoClockRepository();
+  return useQuery({
+    queryKey: QUERY_KEYS.demoClock,
+    queryFn: () => {
+      if (!repo) {
+        throw new Error("DemoClockRepository provider is not configured.");
+      }
+      return repo.get();
+    },
+    enabled: repo !== null,
+  });
+}
+
+export function useUpdateDemoClockMutation() {
+  const repo = useDemoClockRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      demoClockEnabled,
+      expectedVersion,
+    }: {
+      demoClockEnabled: boolean;
+      expectedVersion: number;
+    }) => {
+      if (!repo) {
+        throw new Error("DemoClockRepository provider is not configured.");
+      }
+      return repo.update(demoClockEnabled, expectedVersion);
+    },
+    onSuccess: (updated) => {
+      queryClient.setQueryData(QUERY_KEYS.demoClock, updated);
+      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.flags });
     },
   });
 }
@@ -220,5 +268,80 @@ export function usePartsStatsQuery() {
   return useQuery({
     queryKey: QUERY_KEYS.partsStats,
     queryFn: () => insights.parts(),
+  });
+}
+
+export function useMushafCatalogQuery() {
+  const repo = useMushafCatalogRepository();
+  return useQuery({
+    queryKey: QUERY_KEYS.mushafCatalog,
+    queryFn: () => {
+      if (!repo) {
+        throw new Error("MushafCatalogRepository provider is not configured.");
+      }
+      return repo.list();
+    },
+    enabled: repo !== null,
+  });
+}
+
+export function useSaveMushafMutation() {
+  const repo = useMushafCatalogRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (entry: MushafCatalogEntry) => {
+      if (!repo) {
+        throw new Error("MushafCatalogRepository provider is not configured.");
+      }
+      return repo.save(entry);
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.mushafCatalog });
+    },
+  });
+}
+
+export function useSyncCanonicalMushafsMutation() {
+  const repo = useMushafCatalogRepository();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (entries: readonly MushafCatalogEntry[]) => {
+      if (!repo) {
+        throw new Error("MushafCatalogRepository provider is not configured.");
+      }
+      return repo.syncCanonical(entries);
+    },
+    onSuccess: (synced) => {
+      queryClient.setQueryData(QUERY_KEYS.mushafCatalog, synced);
+    },
+  });
+}
+
+export function useRecentUsersQuery() {
+  const repo = useUserInspectorRepository();
+  return useQuery({
+    queryKey: QUERY_KEYS.recentUsers,
+    queryFn: () => {
+      if (!repo) {
+        throw new Error("UserInspectorRepository provider is not configured.");
+      }
+      return repo.listRecentUsers();
+    },
+    enabled: repo !== null,
+  });
+}
+
+export function useUserInspectorQuery(uid: string) {
+  const repo = useUserInspectorRepository();
+  const trimmedUid = uid.trim();
+  return useQuery({
+    queryKey: QUERY_KEYS.userInspector(trimmedUid),
+    queryFn: () => {
+      if (!repo) {
+        throw new Error("UserInspectorRepository provider is not configured.");
+      }
+      return repo.getUser(trimmedUid);
+    },
+    enabled: repo !== null && trimmedUid.length > 0,
   });
 }

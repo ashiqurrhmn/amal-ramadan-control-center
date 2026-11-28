@@ -42,7 +42,7 @@ export const MESSAGES = {
       id: "quran-plan",
       label: "Quran plan",
       title: "Quran Plan Statistics",
-      meta: "30-day Khatm plan completion by day and prayer sitting",
+      meta: "Dynamic 1–30 day Khatm plan (default 26 days) completion by day and prayer sitting",
     },
     suhoorIftar: {
       id: "suhoor-iftar",
@@ -55,6 +55,18 @@ export const MESSAGES = {
       label: "Content",
       title: "Ramadan Content & Workflow",
       meta: "Three parts of Ramadan in four languages with review workflow",
+    },
+    mushafCatalog: {
+      id: "mushaf-catalog",
+      label: "Mushaf catalog",
+      title: "Mushaf Catalog Manager",
+      meta: "Manage the 9 canonical Mushaf editions, render engines, and unified svgPage metadata",
+    },
+    userInspector: {
+      id: "user-inspector",
+      label: "User inspector",
+      title: "User Reading Context & Progress",
+      meta: "Inspect per-user readingContext, Suhoor precaution settings, and filtered progress checks",
     },
   },
   guards: {
@@ -92,6 +104,8 @@ export const MESSAGES = {
     attentionStartingSoonPrefix: "Ramadan starts in",
     attentionStartingSoonSuffix: "days — verify schedule and published content.",
     attentionModuleOff: "The Ramadan master module switch is currently turned OFF.",
+    attentionDemoClockOn:
+      "Demo Clock / Time Machine is currently ON (Testing / Demo Mode). Turn it off before releasing to live users.",
     attentionFeatureOffPrefix: "Feature flag is turned off:",
     kpiRamadanToday: "Ramadan today",
     kpiCurrentPart: "Current part",
@@ -174,14 +188,36 @@ export const MESSAGES = {
     confirmMasterOffBody:
       "Turning off the master Ramadan module hides the entire Ramadan experience (Quran plan, Suhoor & Iftar alerts, and the three parts) for every user immediately.",
     confirmMasterOffButton: "Turn module off",
+    demoClock: {
+      cardTitle: "Operational mode (Demo Clock / Time Machine)",
+      cardSubtitle: "Switches the mobile app between Testing / Demo Mode and Real Live User Mode.",
+      switchName: "Demo Clock / Time Machine",
+      description:
+        "When ON, the floating Time Machine button, mock city presets, manual weather previews, and Khatm Mark as read buttons remain active. When OFF, the app immediately locks to live device time, live GPS, live weather/sky, and hides Mark as read.",
+      modeDemo: "Testing / Demo Mode",
+      modeLive: "Real Live User Mode",
+      liveEffectsTitle: "When Demo Clock is OFF (Real Live User Mode):",
+      liveEffects: [
+        "System time locks strictly to the device clock (fake jumps and time-lapse disabled).",
+        "Mock location presets are disabled and live device GPS drives prayer times, weather, and sky astronomy.",
+        "Manual Weather Visual Modes and simulated offline toggles are cleared and hidden.",
+        "Sky scene runs live Sun/Moon astronomy with debug HUD and approximate overrides off.",
+        "Mark as read buttons are hidden across Khatm cards, SVG Mushaf reader, and Continuous reader.",
+      ],
+      confirmLiveModeTitle: "Switch app to Real Live User Mode?",
+      confirmLiveModeBody:
+        "Turning Demo Clock off immediately hides the Time Machine button, switches all users to live device time, GPS, weather, and sky astronomy, and hides Mark as read buttons across Khatm sittings and Mushaf readers.",
+      confirmLiveModeButton: "Switch to Live Mode",
+    },
     items: {
       moduleEnabled: {
         name: "Ramadan module (Master switch)",
         description: "Controls whether the Ramadan module appears in the Amal app at all.",
       },
       khatmEnabled: {
-        name: "30-day Quran plan",
-        description: "Five daily reading sittings mapped across 30 days and 604 pages.",
+        name: "Quran Khatm plan (1–30 days)",
+        description:
+          "Dynamic 1 to 30 day Khatm plan (default 26 days) with five daily prayer sittings across 604 pages.",
       },
       timesEnabled: {
         name: "Suhoor and Iftar times & alerts",
@@ -279,21 +315,28 @@ export const MESSAGES = {
   },
   quranPlan: {
     flagOffNotice:
-      "Notice: The 30-day Quran plan feature flag is currently OFF (or the master module is disabled). Users cannot see this feature in the app.",
-    fixedPlanTitle: "Fixed Quran Khatm structure",
-    fixedPlanBody:
-      "30 days · 5 sittings a day (one per prayer) · 150 sittings total · 604 pages · 6,236 verses. This plan structure is fixed in the mobile app and is not editable from the dashboard.",
+      "Notice: The Quran Khatm plan feature flag is currently OFF (or the master module is disabled). Users cannot see this feature in the app.",
+    liveModeEventsNotice:
+      "Real Live User Mode is active (Demo Clock OFF): manual Mark as read buttons are hidden in the mobile app, so no new manual sittingCompleted events are emitted.",
+    dynamicPlanTitle: "Dynamic Quran Khatm structure (1–30 days)",
+    dynamicPlanBody:
+      "Users pick any plan length from 1 to 30 days (default 26 days). Each day has 5 sittings distributed in a 3 : 1 : 3 : 1 : 2 page ratio (Fajr : Dhuhr : Asr : Maghrib : Isha), totaling targetDays × 5 sittings across 604 pages and 6,236 verses — never a fixed 150-sitting denominator.",
+    durationReferenceTitle: "Plan duration & 3:1:3:1:2 ratio calculator",
+    durationReferenceSubtitle:
+      "Preview total sittings (targetDays × 5) and approximate daily pages per prayer slot for any 1–30 day target.",
     kpiOnTrack: "Users on track",
-    kpiOnTrackNote: "Maintaining daily sitting pace",
+    kpiOnTrackNote: "Maintaining daily sitting pace for their chosen plan",
     kpiKhatmsCompleted: "Khatms completed",
-    kpiKhatmsNote: "Finished all 30 days (150 sittings)",
+    kpiKhatmsBadge: "100% of user plan",
+    kpiKhatmsNote: "Finished all targetDays × 5 sittings of their selected plan",
     kpiCatchUpShare: "Late (catch-up) sittings",
     kpiCatchUpNote: "Share of completed sittings finished after their day",
-    byDayChartTitle: "Share of users completing each Ramadan day (Days 1 to 30)",
+    byDayChartTitle: "Share of users completing each plan day",
     byDayChartSubtitle:
-      "Proportion of active participants who finished all five sittings of each day",
+      "Proportion of active participants who finished all five sittings of each day (up to 30 days)",
     byPrayerTitle: "Completion share by daily prayer sitting",
-    byPrayerSubtitle: "Share of sittings completed for each of the five daily prayer windows",
+    byPrayerSubtitle:
+      "Share of sittings completed across the five daily prayer windows (3:1:3:1:2 page ratio)",
     prayers: {
       fajr: "Fajr sitting",
       dhuhr: "Dhuhr sitting",
@@ -317,5 +360,68 @@ export const MESSAGES = {
     fixedRulesTitle: "Fixed alert & precaution rules",
     fixedRulesBody:
       "Allowed alert lead times: 15, 30, 45, or 60 minutes before Suhoor/Iftar. Suhoor precaution range: 0 to 15 minutes. Each user chooses their own preferences in the mobile app; the dashboard displays aggregated usage and does not override user settings.",
+  },
+  mushafCatalog: {
+    providerMissing:
+      "Mushaf Catalog repository is not connected in this host. Wrap RamadanControlCenter with MushafCatalogRepositoryProvider to manage Mushaf editions.",
+    readinessReadyTitle: "Firestore Mushaf Catalog Ready",
+    readinessReadyBody:
+      "All 9 canonical Mushaf editions are published with unified svgPage metadata. The mobile APK will load this catalog from Firestore.",
+    readinessIncompleteTitle: "Firestore Mushaf Catalog Incomplete",
+    readinessIncompleteBody:
+      "The mobile APK stays on its bundled built-in catalog until all 9 canonical mushafId documents exist with status published.",
+    cardTitle: "Canonical Mushaf Editions",
+    cardSubtitle:
+      "Standardized 9-edition catalog supporting svg_vector and calligraphic_canvas engines in unified svgPage mode.",
+    syncButton: "Sync 9 canonical editions",
+    syncDialogTitle: "Sync all 9 canonical Mushaf editions?",
+    syncDialogBody:
+      "This writes all 9 standardized Mushaf documents (including 521-page Shemerly, Warsh/Qaloon notes, and published Kolkata Print) into mushafCatalog with unified svgPage mode.",
+    syncConfirmButton: "Sync canonical catalog",
+    colEdition: "Edition",
+    colScriptRiwayah: "Script & Riwayah",
+    colPages: "Pages",
+    colEngineFont: "Engine & Font",
+    colStatus: "Status",
+    colActions: "Actions",
+    editButton: "Edit",
+    editorTitle: "Edit Mushaf Edition",
+    saveButton: "Save edition",
+    savedToast: "Mushaf edition saved.",
+    syncedToast: "Synced all 9 canonical Mushaf editions.",
+    engineSvgVector: "SVG Vector",
+    engineCalligraphicCanvas: "Calligraphic Canvas",
+    hasImportantNoteLabel: "Includes riwayah notice",
+  },
+  userInspector: {
+    providerMissing:
+      "User Inspector repository is not connected in this host. Wrap RamadanControlCenter with UserInspectorRepositoryProvider to inspect user records.",
+    lookupTitle: "Inspect user record",
+    lookupSubtitle:
+      "Enter a Firebase Auth UID or select a recently active user from ramadan_events to view readingContext and progress.",
+    uidLabel: "User UID",
+    uidPlaceholder: "Paste Firebase user UID...",
+    inspectButton: "Inspect user",
+    recentUsersLabel: "Recent users",
+    recentUsersEmpty: "No recent user UIDs found in ramadan_events yet. Enter a UID above.",
+    readingContextTitle: "Quran reading context",
+    readingContextSubtitle:
+      "Updated reader configuration schema (mushafId, releaseId, readingMode, paper style, fonts, and toggles).",
+    noReadingContext: "No readingContext document found for this user yet.",
+    progressTitle: "Ramadan progress & alert settings",
+    progressSubtitle:
+      "Alert settings (with Suhoor precaution minutes), dynamic Khatm sittings, and filtered progress checks.",
+    noProgress: "No progress document found for this user yet.",
+    alertSettingsTitle: "Alert preferences",
+    khatmProgressTitle: "Completed Khatm sittings",
+    khatmProgressSubtitle:
+      "Compare completed sittings against any 1–30 day plan target (targetDays × 5, default 26 days = 130 sittings).",
+    ashrahDeedsTitle: "Ashrah deed completions",
+    tasbihCountersTitle: "Tasbih counters (ctr:)",
+    tasbihCountersNote:
+      "Parsed from ctr:{itemId}:d{day}:n{count} keys (not counted as Ashrah deeds). Embedded Ashrah Tasbih cards are hidden in the app UI while standalone Tasbih screens remain available.",
+    preferencesTitle: "App view preferences (pref:)",
+    preferencesNote:
+      "Parsed from pref:* keys such as pref:khatmBook (Book View vs Card View) and excluded from deed counts.",
   },
 } as const;

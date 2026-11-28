@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "parts": {
+    "rahmah": {
+      "title": "Rahmah",
+      "meaning": "Mercy",
+      "days": "Days 1 to 10",
+      "summary": "Small acts of kindness for the first ten days.",
+      "items": [
+        {
+          "id": "r1",
+          "type": "deed",
+          "title": "Thank someone who helped you today",
+          "source": "Sunan Abi Dawud 4811 (Whoever does not thank people does not thank Allah)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "আজ আপনাকে সাহায্যকারী কাউকে আন্তরিক ধন্যবাদ জানান"
+            },
+            "ur": {
+              "title": "آج آپ کی مدد کرنے والے کا شکریہ ادا کریں"
+            },
+            "ar": {
+              "title": "اشكر من مد لك يد العون اليوم"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "type": "deed",
+          "title": "Feed a fasting person or share your iftar",
+          "source": "Jami` at-Tirmidhi 807 (Whoever feeds a fasting person earns a reward equal to his)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "রোজাদারকে ইফতার করান অথবা নিজের ইফতার ভাগ করে নিন"
+            },
+            "ur": {
+              "title": "روزہ دار کو افطار کرائیں یا اپنا افطار شیئر کریں"
+            },
+            "ar": {
+              "title": "فطّر صائماً أو شارك طعام إفطارك"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "type": "deed",
+          "title": "Call or visit a relative to uphold ties of kinship",
+          "source": "Sahih al-Bukhari 5986 (Whoever desires an expansion in his provision, let him uphold ties)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "আত্মীয়তার সম্পর্ক রক্ষায় স্বজনদের খোঁজ নিন বা সাক্ষাৎ করুন"
+            },
+            "ur": {
+              "title": "صلہ رحمی کے لیے کسی رشتہ دار سے رابطہ کریں یا ملاقات کریں"
+            },
+            "ar": {
+              "title": "صل رحمك بالاتصال أو الزيارة"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "type": "deed",
+          "title": "Give a small amount in charity (Sadaqah)",
+          "source": "Sahih al-Bukhari 1442 (Protect yourselves from the Fire even with half a date in charity)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "সামর্থ্য অনুযায়ী প্রতিদিন কিছু সদকা করুন"
+            },
+            "ur": {
+              "title": "اپنی استطاعت کے مطابق صدقہ دیں"
+            },
+            "ar": {
+              "title": "تصدق بصدقة ولو بالقليل"
+            }
+          }
+        },
+        {
+          "id": "r_dua_main",
+          "type": "dua",
+          "title": "Dua of the First Ashrah (Seeking Mercy)",
+          "arabic": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ",
+          "transliteration": "Rabbi-ghfir war-ham wa Anta khayr-ur-raahimeen",
+          "translation": "My Lord, forgive and have mercy, and You are the best of the merciful.",
+          "source": "Quran, Surah Al-Mu'minun (23:118)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "প্রথম আশরার বিশেষ দোয়া (রহমতের প্রার্থনা)",
+              "translation": "হে আমার রব! আমাকে ক্ষমা করুন এবং দয়া করুন, আর আপনিই তো সর্বশ্রেষ্ঠ দয়ালু।"
+            },
+            "ur": {
+              "title": "عشرہ رحمت کی خصوصی دعا",
+              "translation": "اے میرے پروردگار! مجھے بخش دے اور مجھ پر رحم فرما، اور تو سب سے بہترین رحم کرنے والا ہے۔"
+            },
+            "ar": {
+              "title": "دعاء العشر الأوائل (الرحمة)"
+            }
+          }
+        },
+        {
+          "id": "r_dhikr_astaghfir",
+          "type": "counter",
+          "title": "Morning Repentance (Istighfar)",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+          "transliteration": "Astaghfirullaha wa atoobu ilayh",
+          "translation": "I seek forgiveness of Allah and turn to Him in repentance.",
+          "target": 100,
+          "source": "Sahih Muslim 2702 (The Prophet ﷺ sought forgiveness 100 times daily)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "সকালের ইস্তিগফার ও তাওবা",
+              "translation": "আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি এবং তাঁর দিকেই ফিরে আসছি।"
+            },
+            "ur": {
+              "title": "روزانہ استغفار (100 بار)",
+              "translation": "میں اللہ سے معافی مانگتا ہوں اور اسی کی طرف رجوع کرتا ہوں۔"
+            },
+            "ar": {
+              "title": "الاستغفار اليومي (١٠٠ مرة)"
+            }
+          }
+        },
+        {
+          "id": "r_dhikr_tasbih",
+          "type": "counter",
+          "title": "Tasbih-e-Fatimah after Prayer",
+          "arabic": "سُبْحَانَ اللَّهِ (٣٣) ، الْحَمْدُ لِلَّهِ (٣٣) ، اللَّهُ أَكْبَرُ (٣٤)",
+          "transliteration": "SubhanAllah (33x), Alhamdulillah (33x), Allahu Akbar (34x)",
+          "translation": "Glory be to Allah (33x), Praise be to Allah (33x), Allah is Greatest (34x).",
+          "target": 100,
+          "source": "Sahih al-Bukhari 3113, Sahih Muslim 588",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "নামাজপরবর্তী তাসবীহে ফাতেমী",
+              "translation": "আল্লাহ মহাপবিত্র (৩৩ বার), সকল প্রশংসা আল্লাহর (৩৩ বার), আল্লাহ সর্বশ্রেষ্ঠ (৩৪ বার)।"
+            },
+            "ur": {
+              "title": "تسبیحات بعد از نماز (تسبیح فاطمہ)",
+              "translation": "اللہ پاک ہے (33)، تمام تعریفیں اللہ کے لیے ہیں (33)، اللہ سب سے بڑا ہے (34)۔"
+            },
+            "ar": {
+              "title": "التسبيح عقب الصلوات"
+            }
+          }
+        },
+        {
+          "id": "r_surah_ayatul_kursi",
+          "type": "dua",
+          "title": "Ayat al-Kursi after Obligatory Prayers",
+          "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
+          "transliteration": "Allahu la ilaha illa Huwa, Al-Hayyul-Qayyum. La ta'khudhuhu sinatuw-wa la nawm...",
+          "translation": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of all existence...",
+          "source": "Quran, Surah Al-Baqarah (2:255) & Sunan an-Nasa'i, Al-Kubra 9848",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "ফরজ নামাজপরবর্তী আয়াতুল কুরসী পাঠ",
+              "translation": "আল্লাহ, তিনি ছাড়া কোনো সত্য উপাস্য নেই; তিনি চিরঞ্জীব, সর্বসত্তার ধারক..."
+            },
+            "ur": {
+              "title": "آیت الکرسی (حفاظت و برکت)",
+              "translation": "اللہ وہ زندہ جاوید ہستی ہے جو تمام کائنات کو سنبھالے ہوئے ہے، اس کے سوا کوئی معبود نہیں..."
+            },
+            "ar": {
+              "title": "آية الكرسي"
+            }
+          }
+        },
+        {
+          "id": "r_sayyidul_istighfar",
+          "type": "dua",
+          "title": "Sayyidul Istighfar (Chief of Prayers for Forgiveness)",
+          "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ ، خَلَقْتَنِي وَأَنَا عَبْدُكَ ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "transliteration": "Allahumma Anta Rabbi la ilaha illa Anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'oodhu bika min sharri ma sana'tu, aboo'u laka bini'matika 'alayya, wa aboo'u bidhambi faghfir lee fa-innahu la yaghfirudh-dhunooba illa Ant.",
+          "translation": "O Allah, You are my Lord; there is none worthy of worship but You. You created me and I am Your servant, and I abide by Your covenant and promise as best I can. I seek refuge in You from the evil I have committed. I acknowledge Your favor upon me, and I acknowledge my sin, so forgive me, for none forgives sins except You.",
+          "source": "Sahih al-Bukhari 6306",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "সাইয়্যিদুল ইস্তিগফার (ক্ষমা প্রার্থনার শ্রেষ্ঠ দোয়া)",
+              "translation": "হে আল্লাহ! আপনি আমার রব, আপনি ছাড়া কোনো উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন এবং আমি আপনার বান্দা। আমি আমার সাধ্যমতো আপনার অঙ্গীকার ও প্রতিশ্রুতির উপর আছি। আমি আমার কৃতকর্মের অনিষ্ট থেকে আপনার কাছে আশ্রয় চাই। আমার উপর আপনার নিয়ামত স্বীকার করছি এবং আমার গুনাহও স্বীকার করছি। অতএব আমাকে ক্ষমা করুন, কারণ আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না।"
+            },
+            "ur": {
+              "title": "سید الاستغفار (استغفار کا سردار)",
+              "translation": "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں، تو نے مجھے پیدا کیا..."
+            },
+            "ar": {
+              "title": "سيد الاستغفار"
+            }
+          }
+        },
+        {
+          "id": "r_iftar_dua",
+          "type": "dua",
+          "title": "Sunnah Supplication at Iftar",
+          "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+          "transliteration": "Dhahaba az-zama'u wabtallat-il-'urooqu wa thabat-al-ajru in sha Allah",
+          "translation": "The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.",
+          "source": "Sunan Abi Dawud 2357",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "ইফতারের সময়ের সুন্নাহ দোয়া",
+              "translation": "পিপাসা দূর হলো, শিরা-উপশিরা সিক্ত হলো এবং ইনশাআল্লাহ পুরস্কার নির্ধারিত হলো।"
+            },
+            "ur": {
+              "title": "افطار کی مسنون دعا",
+              "translation": "پیاس چلی گئی، رگیں تر ہو گئیں اور اجر پکا ہو گیا اگر اللہ نے چاہا۔"
+            },
+            "ar": {
+              "title": "دعاء الإفطار"
+            }
+          }
+        },
+        {
+          "id": "r_baqarah_last",
+          "type": "dua",
+          "title": "Last Two Verses of Surah Al-Baqarah",
+          "arabic": "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ",
+          "transliteration": "Aamanar-Rasoolu bimaa unzila ilayhi mir-Rabbihee wal-mu'minoon; kullun aamana billahi wa malaa'ikatihee wa kutubihee wa rusulih...",
+          "translation": "The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers...",
+          "source": "Quran, Surah Al-Baqarah (2:285-286) & Sahih al-Bukhari 5009 (Suffices whoever recites at night)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "সূরা আল-বাকারার শেষ দুই আয়াত (আমনার রাসূলু)",
+              "translation": "রাসূল তাঁর রবের পক্ষ থেকে যা নাযিল হয়েছে তার উপর ঈমান এনেছেন এবং মুমিনগণও..."
+            },
+            "ur": {
+              "title": "سورہ بقرہ کی آخری دو آیات",
+              "translation": "رسول اس کتاب پر ایمان لائے جو ان کے رب کی طرف سے ان پر اتری ہے اور مومن بھی..."
+            },
+            "ar": {
+              "title": "خواتيم سورة البقرة"
+            }
+          }
+        }
+      ],
+      "translations": {
+        "bn": {
+          "meaning": "প্রথম আশরা: রহমত (১–১০ দিন)",
+          "summary": "রমাদানের প্রথম দশ দিন হলো রহমতের দিন। এ সময়ে আল্লাহ তায়ালার অসীম দয়া ও করুণা লাভের জন্য বিশেষ দোয়া, ইস্তিগফার ও নামাজভিত্তিক আমল করা অত্যন্ত বরকতময়।"
+        },
+        "ur": {
+          "meaning": "پہلا عشرہ: رحمت (1-10 دن)"
+        },
+        "ar": {
+          "meaning": "العشر الأوائل: الرحمة (الأيام ١-١٠)"
+        }
+      }
+    },
+    "maghfirah": {
+      "title": "Maghfirah",
+      "meaning": "Forgiveness",
+      "days": "Days 11 to 20",
+      "summary": "Ask for forgiveness and make a fresh start.",
+      "items": [
+        {
+          "id": "m1",
+          "type": "counter",
+          "title": "Seek forgiveness (Daily Istighfar)",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ",
+          "transliteration": "Astaghfirullah",
+          "translation": "I seek forgiveness from Allah",
+          "target": 100,
+          "source": "Sahih Muslim 2702",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "দৈনিক ইস্তিগফার ও ক্ষমার তাসবীহ",
+              "translation": "আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি"
+            },
+            "ur": {
+              "title": "عشرہ مغفرت کا خاص وظیفہ (100 بار)",
+              "translation": "میں اپنے رب اللہ سے اپنے تمام گناہوں کی معافی مانگتا ہوں اور اسی کی طرف رجوع کرتا ہوں۔"
+            },
+            "ar": {
+              "title": "الذكر المخصوص للعشر الأواسط (١٠٠ مرة)"
+            }
+          }
+        },
+        {
+          "id": "m2",
+          "type": "deed",
+          "title": "Make peace with someone you argued with",
+          "source": "Sahih Muslim 2588 (Allah increases honor for the one who forgives)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "মনোমালিন্য থাকা কারো সাথে মীমাংসা ও ক্ষমা বিনিময় করুন"
+            }
+          }
+        },
+        {
+          "id": "m3",
+          "type": "deed",
+          "title": "Write down one habit you want to leave and make sincere Tawbah",
+          "source": "Quran, Surah At-Tahrim (66:8: 'Turn to Allah with sincere repentance')",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "বর্জনীয় একটি মন্দ অভ্যাস চিহ্নিত করে খাঁটি তাওবা করুন"
+            }
+          }
+        },
+        {
+          "id": "m_dua_main",
+          "type": "dua",
+          "title": "Dua of the Second Ashrah (Seeking Pardon)",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ وَأَتُوبُ إِلَيْهِ",
+          "transliteration": "Astaghfirullaha Rabbi min kulli dhambinw-wa atoobu ilayh",
+          "translation": "I seek forgiveness from Allah, my Lord, for every sin and I turn to Him in repentance.",
+          "source": "Quran, Surah Hud (11:3, 11:52) & Jami` at-Tirmidhi 3577",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "দ্বিতীয় আশরার বিশেষ দোয়া (মাগফিরাতের প্রার্থনা)",
+              "translation": "আমি আমার রব আল্লাহর কাছে সকল গুনাহ থেকে ক্ষমা প্রার্থনা করছি এবং তাঁরই কাছে তাওবা করছি।"
+            },
+            "ur": {
+              "title": "حضرت یونس علیہ السلام کی دعا (دعائے کرب)",
+              "translation": "تیرے سوا کوئی معبود نہیں، تو پاک ہے، بے شک میں ہی زیادتی کرنے والوں میں سے تھا۔"
+            },
+            "ar": {
+              "title": "دعاء يونس عليه السلام (لا إله إلا أنت)"
+            }
+          }
+        },
+        {
+          "id": "m_dua_parents",
+          "type": "dua",
+          "title": "Dua for Parents and Believers on Judgment Day",
+          "arabic": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمিনِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+          "transliteration": "Rabbana-ghfir lee wa li-waalidayya wa lil-mu'mineena yawma yaqoom-ul-hisaab",
+          "translation": "Our Lord, forgive me and my parents and the believers the Day the account is established.",
+          "source": "Quran, Surah Ibrahim (14:41)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "পিতা-মাতা ও মুমিনদের ক্ষমার কুরআনীয় দোয়া",
+              "translation": "হে আমাদের রব! যেদিন হিসাব অনুষ্ঠিত হবে, সেদিন আমাকে, আমার পিতা-মাতাকে এবং সব মুমিনকে ক্ষমা করে দিন।"
+            },
+            "ur": {
+              "title": "والدین کی بخشش و رحمت کی دعا",
+              "translation": "اے میرے پروردگار! ان دونوں پر رحم فرما جیسا کہ انہوں نے مجھے بچپن میں پالا۔"
+            },
+            "ar": {
+              "title": "دعاء للوالدين بالرحمة والمغفرة"
+            }
+          }
+        },
+        {
+          "id": "m_dhikr_hauqalah",
+          "type": "counter",
+          "title": "Hauqalah (Treasure of Paradise)",
+          "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+          "transliteration": "La hawla wa la quwwata illa billahil-'Aliyyil-'Azeem",
+          "translation": "There is no might and no power except with Allah, the Most High, the Most Great.",
+          "target": 100,
+          "source": "Sahih al-Bukhari 4205",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "হাওকালাহ (জান্নাতের গুপ্তধন)",
+              "translation": "আল্লাহর সাহায্য ছাড়া পাপ থেকে বাঁচার কোনো উপায় নেই এবং নেক কাজ করার কোনো শক্তি নেই।"
+            },
+            "ur": {
+              "title": "حوقلہ (لا حول ولا قوۃ) - جنت کا خزانہ",
+              "translation": "برائی سے بچنے اور نیکی کرنے کی طاقت صرف اللہ کی توفیق سے ہے۔"
+            },
+            "ar": {
+              "title": "الحوقلة - كنز من كنوز الجنة"
+            }
+          }
+        },
+        {
+          "id": "m_dhikr_salawat",
+          "type": "counter",
+          "title": "Durood Sharif (Salawat upon the Prophet ﷺ)",
+          "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+          "transliteration": "Allahumma salli 'ala Muhammadinw-wa 'ala aali Muhammad",
+          "translation": "O Allah, send blessings upon Muhammad and upon the family of Muhammad.",
+          "target": 100,
+          "source": "Sunan an-Nasa'i 1297 (Ten sins forgiven & ten ranks raised)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "দরূদ শরীফ (রাসূলুল্লাহ ﷺ-এর উপর সালাত)",
+              "translation": "হে আল্লাহ! মুহাম্মাদ ﷺ এবং তাঁর পরিবার-পরিজনের উপর সালাত ও রহমত বর্ষণ করুন।"
+            },
+            "ur": {
+              "title": "درود و سلام (صلوات)",
+              "translation": "اللہ کی رحمت اور سلامتی نازل ہو ہمارے نبی محمد ﷺ پر۔"
+            },
+            "ar": {
+              "title": "الصلاة على النبي ﷺ"
+            }
+          }
+        },
+        {
+          "id": "m_surah_mulk",
+          "type": "dua",
+          "title": "Surah Al-Mulk (Intercessor from the Grave)",
+          "arabic": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ ۝ الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا",
+          "transliteration": "Tabaarakalladhee biyadihil-mulku wa Huwa 'ala kulli shay'in Qadeer...",
+          "translation": "Blessed is He in whose hand is dominion, and He is over all things competent...",
+          "source": "Quran, Surah Al-Mulk (67:1-30) & Jami` at-Tirmidhi 2891",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "সূরা আল-মুলক (কবরের আযাব থেকে সুরক্ষাকারী)",
+              "translation": "মহিমান্বিত তিনি, যাঁর হাতে রাজত্ব এবং তিনি সব কিছুর উপর সর্বশক্তিমান..."
+            },
+            "ur": {
+              "title": "سورہ ملک (عذاب قبر سے نجات)",
+              "translation": "نہایت بابرکت ہے وہ جس کے ہاتھ میں بادشاہی ہے اور وہ ہر چیز پر قادر ہے..."
+            },
+            "ar": {
+              "title": "سورة الملك (المنجية)"
+            }
+          }
+        },
+        {
+          "id": "m_deed_tawbah_salah",
+          "type": "deed",
+          "title": "Perform Two Rak'ahs of Salatul Tawbah",
+          "source": "Sunan Abi Dawud 1521, Jami` at-Tirmidhi 406 (Whoever commits a sin then prays two rak'ahs seeking forgiveness, Allah forgives him)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "দুই রাকাত সালাতুত তাওবা আদায় করুন"
+            }
+          }
+        }
+      ],
+      "translations": {
+        "bn": {
+          "meaning": "দ্বিতীয় আশরা: মাগফিরাত (১১–২০ দিন)",
+          "summary": "রমাদানের মধ্যবর্তী দশ দিন হলো মাগফিরাতের বা ক্ষমার দিন। এ দিনগুলোতে নিজের সকল অতীত গুনাহ থেকে খাঁটি তাওবা করা, পিতা-মাতার জন্য ক্ষমা প্রার্থনা এবং অপরকে ক্ষমা করে দিয়ে আল্লাহর ক্ষমা অর্জনের বিশেষ তাগিদ রয়েছে।"
+        },
+        "ur": {
+          "meaning": "دوسرا عشرہ: مغفرت (11-20 دن)"
+        },
+        "ar": {
+          "meaning": "العشر الأواسط: المغفرة (الأيام ١١-٢٠)"
+        }
+      }
+    },
+    "nijat": {
+      "title": "Nijat",
+      "meaning": "Freedom from the Fire",
+      "days": "Day 21 to the end",
+      "summary": "The last ten days and the odd nights.",
+      "oddNights": [21, 23, 25, 27, 29],
+      "items": [
+        {
+          "id": "n1",
+          "type": "nightDeed",
+          "title": "Pray Taraweeh and Tahajjud with devotion",
+          "source": "Sahih al-Bukhari 37 (Whoever prays in Ramadan with faith and hope for reward will have his past sins forgiven)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "মনোযোগের সাথে তারাবীহ ও তাহাজ্জুদ নামাজ আদায় করুন"
+            }
+          }
+        },
+        {
+          "id": "n2",
+          "type": "nightDeed",
+          "title": "Pray in the last third of the night (Qiyam al-Layl)",
+          "source": "Sahih al-Bukhari 1145 (Our Lord descends to the lowest heaven in the last third of the night)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "রাতের শেষ তৃতীয়াংশে দোয়া ও কিয়ামুল লাইল করুন"
+            }
+          }
+        },
+        {
+          "id": "n3",
+          "type": "nightDeed",
+          "title": "Recite Quran and reflect on its verses",
+          "source": "Sahih al-Bukhari 6 (Jibreel AS used to review the Quran with the Prophet ﷺ every night in Ramadan)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "কুরআন তিলাওয়াত ও গভীর অনুধাবন করুন"
+            }
+          }
+        },
+        {
+          "id": "n4",
+          "type": "nightDeed",
+          "title": "Make heartfelt dua for yourself, family, and the Ummah",
+          "source": "Sahih Muslim 482 (The nearest a servant is to his Lord is in prostration, so increase supplication)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "নিজের, পরিবারের ও মুসলিম উম্মাহর জন্য চোখের জলে দোয়া করুন"
+            }
+          }
+        },
+        {
+          "id": "n5",
+          "type": "nightDeed",
+          "title": "Give charity on the odd nights seeking Laylat al-Qadr",
+          "source": "Surah Al-Qadr (97:3: 'The Night of Decree is better than a thousand months')",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "বেজোড় রাতগুলোতে লাইলাতুল কদরের আশায় সদকা করুন"
+            }
+          }
+        },
+        {
+          "id": "n6",
+          "type": "dua",
+          "title": "Dua of Laylatul Qadr (Supplication of Pardon)",
+          "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+          "transliteration": "Allahumma innaka 'Afuwwun tuhibbul-'afwa fa'fu 'anni",
+          "translation": "O Allah, You are Most Forgiving, and You love forgiveness; so forgive me.",
+          "source": "Jami` at-Tirmidhi 3513, Sunan Ibn Majah 3850 (Prophet's instruction to Aisha RA)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "লাইলাতুল কদরের খাস দোয়া (ক্ষমার প্রার্থনা)",
+              "translation": "হে আল্লাহ! নিশ্চয় আপনি ক্ষমাশীল, আপনি ক্ষমা করা পছন্দ করেন; অতএব আমাকে ক্ষমা করে দিন।"
+            },
+            "ur": {
+              "title": "شب قدر کی مسنون دعا",
+              "translation": "اے اللہ! تو معاف فرمانے والا ہے اور معافی کو پسند فرماتا ہے، پس مجھے معاف فرما دے۔"
+            },
+            "ar": {
+              "title": "دعاء ليلة القدر"
+            }
+          }
+        },
+        {
+          "id": "n_dua_hellfire",
+          "type": "dua",
+          "title": "Dua for Salvation from the Fire (Nijat)",
+          "arabic": "اللَّهُمَّ أَجِرْنَا مِنَ النَّارِ",
+          "transliteration": "Allahumma ajirna minan-naar",
+          "translation": "O Allah, protect and save us from the Hellfire.",
+          "source": "Sunan Abi Dawud 5079, Jami` at-Tirmidhi 2572",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "জাহান্নামের আগুন থেকে মুক্তির দোয়া (নাজাত)",
+              "translation": "হে আল্লাহ! আমাদেরকে জাহান্নামের ভয়াবহ আগুন থেকে রক্ষা করুন।"
+            },
+            "ur": {
+              "title": "جہنم کی آگ سے نجات کی دعا",
+              "translation": "اے اللہ! ہمیں جہنم کی آگ سے پناہ عطا فرما۔"
+            },
+            "ar": {
+              "title": "الاستعاذة من عذاب النار"
+            }
+          }
+        },
+        {
+          "id": "n_surah_qadr",
+          "type": "dua",
+          "title": "Surah Al-Qadr (The Night of Decree)",
+          "arabic": "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ۝ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ۝ لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ ۝ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ ۝ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ",
+          "transliteration": "Innaa anzalnaahu fee Laylatil-Qadr. Wa maa adraaka maa Laylatul-Qadr. Laylatul-Qadri khayrum-min alfi shahr. Tanazzalul-malaa'ikatu war-Roohu feeha bi-idhni Rabbihim min kulli amr. Salaamun hiya hattaa matla'il-fajr.",
+          "translation": "Indeed, We sent the Quran down during the Night of Decree. And what can make you know what is the Night of Decree? The Night of Decree is better than a thousand months. The angels and the Spirit descend therein by permission of their Lord for every matter. Peace it is until the emergence of dawn.",
+          "source": "Quran, Surah Al-Qadr (97:1-5)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "সূরা আল-কদর (মহিমান্বিত রজনী)",
+              "translation": "নিশ্চয় আমি একে নাযিল করেছি মহিমান্বিত রজনীতে। আর আপনাকে কিসে জানাবে মহিমান্বিত রজনী কী? মহিমান্বিত রজনী হাজার মাস অপেক্ষা উত্তম। সে রাতে ফেরেশতারা ও রূহ (জিবরীল) তাদের রবের অনুমতিক্রমে সকল কাজের জন্য অবতীর্ণ হয়। সেই রাতটি ফজর উদয় হওয়া পর্যন্ত সম্পূর্ণ শান্তি ও নিরাপত্তার।"
+            },
+            "ur": {
+              "title": "سورہ قدر (شب قدر کی فضیلت)",
+              "translation": "بے شک ہم نے اسے شب قدر میں اتارا..."
+            },
+            "ar": {
+              "title": "سورة القدر"
+            }
+          }
+        },
+        {
+          "id": "n7",
+          "type": "info",
+          "title": "Zakat al-Fitr (Sadaqat al-Fitr)",
+          "body": "Pay Zakat al-Fitr before the Eid prayer on behalf of every member of the household as prescribed by the Sunnah.",
+          "source": "Sahih al-Bukhari 1503, Sunan Abi Dawud 1609",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "সাদাকাতুল ফিতর আদায়ের বিধান",
+              "body": "ঈদের নামাজের মাঠে যাওয়ার পূর্বেই পরিবারের প্রত্যেক সদস্যের পক্ষ থেকে সাদাকাতুল ফিতর আদায় করা ওয়াজিব।"
+            }
+          }
+        },
+        {
+          "id": "n8",
+          "type": "info",
+          "title": "Sunnah Itikaf in the Last Ten Days",
+          "body": "If you plan to stay in the mosque for Itikaf in the last ten days, enter the mosque before sunset on the 20th day of Ramadan with sincere intention.",
+          "source": "Sahih al-Bukhari 2026, Sahih Muslim 1172",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "শেষ দশকে সুন্নতে মুয়াক্কাদা ইতিকাফ",
+              "body": "রমাদানের শেষ দশকে মসজিদে ইতিকাফ করা সুন্নতে মুয়াক্কাদা কিফায়া। ২০ রমাদানের সূর্যাস্তের পূর্বেই ইতিকাফের নিয়তে মসজিদে প্রবেশ করতে হয়।"
+            }
+          }
+        },
+        {
+          "id": "n_eid_takbeer",
+          "type": "counter",
+          "title": "Takbeerat of Eid (Celebration & Gratitude)",
+          "arabic": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ",
+          "transliteration": "Allahu Akbar, Allahu Akbar, La ilaha illallah, Wallahu Akbar, Allahu Akbar, Wa lillahil-hamd",
+          "translation": "Allah is Greatest, Allah is Greatest, there is no deity except Allah; Allah is Greatest, Allah is Greatest, and to Allah belongs all praise.",
+          "target": 100,
+          "source": "Musannaf Ibn Abi Shaybah 5633, Quran Surah Al-Baqarah (2:185)",
+          "reviewStatus": "reviewed",
+          "translations": {
+            "bn": {
+              "title": "ঈদের তাকবীর (আল্লাহর শ্রেষ্ঠত্ব ঘোষণা)",
+              "translation": "আল্লাহ সর্বশ্রেষ্ঠ, আল্লাহ সর্বশ্রেষ্ঠ, আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই; আল্লাহ সর্বশ্রেষ্ঠ, আল্লাহ সর্বশ্রেষ্ঠ, এবং সকল প্রশংসা আল্লাহরই জন্য।"
+            },
+            "ur": {
+              "title": "تکبیرات عید",
+              "translation": "اللہ سب سے بڑا ہے، اللہ سب سے بڑا ہے، اللہ کے سوا کوئی معبود نہیں..."
+            },
+            "ar": {
+              "title": "تكبيرات العيد"
+            }
+          }
+        }
+      ],
+      "translations": {
+        "bn": {
+          "meaning": "তৃতীয় আশরা: নাজাত ও জাহান্নাম থেকে মুক্তি (২১–৩০ দিন)",
+          "summary": "রমাদানের শেষ দশ দিন হলো জাহান্নাম থেকে নাজাত ও মুক্তির দিন। এর মধ্যে রয়েছে হাজার মাসের চেয়ে শ্রেষ্ঠ মহিমান্বিত লাইলাতুল কদর। এ সময়ে তাহাজ্জুদ, ইতিকাফ, সদকাতুল ফিতর ও জাহান্নাম থেকে মুক্তির দোয়ায় মশগুল থাকা সুন্নাত।"
+        },
+        "ur": {
+          "meaning": "تیسرا عشرہ: نجات (21-30 دن)"
+        },
+        "ar": {
+          "meaning": "العشر الأواخر: العتق من النار (الأيام ٢١-٣٠)"
+        }
+      }
+    }
+  }
+}
