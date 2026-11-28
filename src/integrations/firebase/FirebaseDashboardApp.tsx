@@ -29,11 +29,11 @@ import {
   type AdminSession,
   type Clock,
 } from "@/features/ramadan-admin";
-import { MockContentRepository } from "@/demo/mockRepositories";
 import { SyntheticInsightsSource } from "@/demo/syntheticInsights";
 import { observeAdminSession, signInToDashboard, signOutOfDashboard } from "./auth";
 import { getFirebaseServices } from "./client";
 import { FirebaseConfigurationError } from "./config";
+import { FirebaseContentRepository } from "./contentRepository";
 import { FirebaseDemoClockRepository, FirebaseFlagsRepository } from "./flagsRepository";
 import { FirebaseMushafCatalogRepository } from "./mushafCatalogRepository";
 import { FirebaseScheduleRepository } from "./scheduleRepository";
@@ -203,7 +203,7 @@ function FirebaseDashboardRuntime({
       demoClock: new FirebaseDemoClockRepository(context),
       mushafCatalog: new FirebaseMushafCatalogRepository(context),
       userInspector: new FirebaseUserInspectorRepository(context),
-      content: new MockContentRepository(sampleControls),
+      content: new FirebaseContentRepository(context),
       insights: new SyntheticInsightsSource(sampleControls),
     };
   }, [clock, db, session]);
@@ -233,8 +233,8 @@ function FirebaseDashboardRuntime({
                           <RamadanControlCenter theme={theme} onToggleTheme={toggleTheme} />
                           <aside className="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2 rounded-xl border bg-card p-3 text-xs text-card-foreground shadow-lg sm:flex-row sm:items-center">
                             <p>
-                              Schedule, flags, Mushaf catalog, and User Inspector use Firebase.
-                              Content and overview charts are sample data.
+                              Schedule, flags, content, Mushaf catalog, and User Inspector use
+                              Firebase. Overview charts are sample data.
                             </p>
                             <Button
                               className="shrink-0"
