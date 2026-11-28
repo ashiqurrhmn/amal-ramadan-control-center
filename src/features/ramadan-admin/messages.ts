@@ -62,6 +62,12 @@ export const MESSAGES = {
       title: "Mushaf Catalog Manager",
       meta: "Manage the 9 canonical Mushaf editions, render engines, and unified svgPage metadata",
     },
+    userInspector: {
+      id: "user-inspector",
+      label: "User inspector",
+      title: "User Reading Context & Progress",
+      meta: "Inspect per-user readingContext, Suhoor precaution settings, and filtered progress checks",
+    },
   },
   guards: {
     signInRequiredTitle: "Sign in required",
@@ -386,5 +392,36 @@ export const MESSAGES = {
     engineSvgVector: "SVG Vector",
     engineCalligraphicCanvas: "Calligraphic Canvas",
     hasImportantNoteLabel: "Includes riwayah notice",
+  },
+  userInspector: {
+    providerMissing:
+      "User Inspector repository is not connected in this host. Wrap RamadanControlCenter with UserInspectorRepositoryProvider to inspect user records.",
+    lookupTitle: "Inspect user record",
+    lookupSubtitle:
+      "Enter a Firebase Auth UID or select a recently active user from ramadan_events to view readingContext and progress.",
+    uidLabel: "User UID",
+    uidPlaceholder: "Paste Firebase user UID...",
+    inspectButton: "Inspect user",
+    recentUsersLabel: "Recent users",
+    recentUsersEmpty: "No recent user UIDs found in ramadan_events yet. Enter a UID above.",
+    readingContextTitle: "Quran reading context",
+    readingContextSubtitle:
+      "Updated reader configuration schema (mushafId, releaseId, readingMode, paper style, fonts, and toggles).",
+    noReadingContext: "No readingContext document found for this user yet.",
+    progressTitle: "Ramadan progress & alert settings",
+    progressSubtitle:
+      "Alert settings (with Suhoor precaution minutes), dynamic Khatm sittings, and filtered progress checks.",
+    noProgress: "No progress document found for this user yet.",
+    alertSettingsTitle: "Alert preferences",
+    khatmProgressTitle: "Completed Khatm sittings",
+    khatmProgressSubtitle:
+      "Compare completed sittings against any 1–30 day plan target (targetDays × 5, default 26 days = 130 sittings).",
+    ashrahDeedsTitle: "Ashrah deed completions",
+    tasbihCountersTitle: "Tasbih counters (ctr:)",
+    tasbihCountersNote:
+      "Parsed from ctr:{itemId}:d{day}:n{count} keys (not counted as Ashrah deeds). Embedded Ashrah Tasbih cards are hidden in the app UI while standalone Tasbih screens remain available.",
+    preferencesTitle: "App view preferences (pref:)",
+    preferencesNote:
+      "Parsed from pref:* keys such as pref:khatmBook (Book View vs Card View) and excluded from deed counts.",
   },
 } as const;

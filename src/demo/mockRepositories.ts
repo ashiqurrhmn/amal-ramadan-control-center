@@ -26,6 +26,9 @@ import type {
   DemoClockRepository,
   MushafCatalogEntry,
   MushafCatalogRepository,
+  RecentUserSummary,
+  UserInspectorRepository,
+  UserInspectorSnapshot,
 } from "@/features/ramadan-admin/extensionContracts";
 import {
   CANONICAL_MUSHAF_ENTRIES,
@@ -409,6 +412,133 @@ export class MockMushafCatalogRepository implements MushafCatalogRepository {
       });
     }
     return this.list();
+  }
+}
+
+/**
+ * In-memory implementation of UserInspectorRepository with realistic sample
+ * readingContext and progress documents (including ctr: and pref:khatmBook keys).
+ */
+export class MockUserInspectorRepository implements UserInspectorRepository {
+  private readonly snapshots: Map<string, UserInspectorSnapshot>;
+  private readonly recent: RecentUserSummary[];
+  private readonly controls: SimulationControls;
+
+  constructor(controls: SimulationControls) {
+    this.controls = controls;
+    const sampleA: UserInspectorSnapshot = {
+      uid: "demo-user-hafiz-01",
+      readingContext: {
+        mushafId: "madani-1440",
+        releaseId: "madani-1440-1.0.0",
+        riwayahId: "hafs",
+        scriptId: "madani-v4",
+        readingMode: "svgPage",
+        unicodeFontFamily: "UthmanicHafs",
+        selectedTranslationIds: ["trans-en-sahih", "trans-bn-muhiuddin"],
+        selectedTransliterationId: "translit-en-standard",
+        selectedReciterId: "audio-alafasy",
+        selectedTafsirId: null,
+        tajweedEnabled: false,
+        wordHighlightEnabled: true,
+        showLineHighlight: true,
+        showMargins: true,
+        showTranslationBar: true,
+        mushafPaperStyle: "parchment",
+        arabicFontSize: 25,
+        translationFontSize: 15,
+        updatedAt: "2027-02-12T08:15:00Z",
+      },
+      progress: {
+        completedSittings: Array.from({ length: 26 }, (_, idx) => idx + 1),
+        alertSettings: {
+          suhoorEnabled: true,
+          iftarEnabled: true,
+          leadMinutes: 30,
+          suhoorPrecautionMinutes: 10,
+        },
+        checks: {
+          "d1:r1": true,
+          "d1:r2": true,
+          "n27:n1": true,
+          "ctr:m1:d12:n33": true,
+          "ctr:m1:d13:n99": true,
+          "pref:khatmBook": true,
+        },
+        updatedAt: "2027-02-12T08:15:00Z",
+      },
+    };
+
+    const sampleB: UserInspectorSnapshot = {
+      uid: "demo-user-shemerly-02",
+      readingContext: {
+        mushafId: "shemerly-egypt",
+        releaseId: "shemerly-egypt-1.0.0",
+        riwayahId: "hafs",
+        scriptId: "shemerly",
+        readingMode: "svgPage",
+        unicodeFontFamily: "TraditionalArabicShamarly",
+        selectedTranslationIds: ["trans-en-sahih"],
+        selectedTransliterationId: null,
+        selectedReciterId: "audio-alafasy",
+        selectedTafsirId: null,
+        tajweedEnabled: true,
+        wordHighlightEnabled: true,
+        showLineHighlight: false,
+        showMargins: true,
+        showTranslationBar: false,
+        mushafPaperStyle: "night",
+        arabicFontSize: 23,
+        translationFontSize: 14,
+        updatedAt: "2027-02-11T19:30:00Z",
+      },
+      progress: {
+        completedSittings: [1, 2, 3, 4, 5, 6, 7],
+        alertSettings: {
+          suhoorEnabled: true,
+          iftarEnabled: false,
+          leadMinutes: 15,
+          suhoorPrecautionMinutes: 5,
+        },
+        checks: {
+          "d2:r1": true,
+          "pref:khatmBook": false,
+        },
+        updatedAt: "2027-02-11T19:30:00Z",
+      },
+    };
+
+    this.snapshots = new Map([
+      [sampleA.uid, sampleA],
+      [sampleB.uid, sampleB],
+    ]);
+    this.recent = [
+      {
+        uid: sampleA.uid,
+        lastEventType: "sittingCompleted",
+        lastSeenAt: "2027-02-12T08:15:00Z",
+      },
+      {
+        uid: sampleB.uid,
+        lastEventType: "dayCompleted",
+        lastSeenAt: "2027-02-11T19:30:00Z",
+      },
+    ];
+  }
+
+  async listRecentUsers(): Promise<RecentUserSummary[]> {
+    await applySimulationGuards(this.controls, false);
+    return structuredClone(this.recent);
+  }
+
+  async getUser(uid: string): Promise<UserInspectorSnapshot> {
+    await applySimulationGuards(this.controls, false);
+    const trimmed = uid.trim();
+    const found = this.snapshots.get(trimmed);
+    if (!found) {
+      return { uid: trimmed, readingContext: null, progress: null };
+    }
+    return structuredClone(found);
   }
 }
 

@@ -13,6 +13,7 @@ import {
   RamadanControlCenter,
   ScheduleRepositoryProvider,
   SessionProvider,
+  UserInspectorRepositoryProvider,
   type AdminSession,
   type Clock,
   type RamadanPageId,
@@ -26,6 +27,7 @@ import {
   MockFlagsRepository,
   MockMushafCatalogRepository,
   MockScheduleRepository,
+  MockUserInspectorRepository,
 } from "@/demo/mockRepositories";
 import { SyntheticInsightsSource } from "@/demo/syntheticInsights";
 
@@ -44,6 +46,7 @@ function renderControlCenterWithSession(
   const flagsRepo = new MockFlagsRepository(controls);
   const demoClockRepo = new MockDemoClockRepository(flagsRepo);
   const mushafCatalogRepo = new MockMushafCatalogRepository(controls);
+  const userInspectorRepo = new MockUserInspectorRepository(controls);
   const contentRepo = new MockContentRepository(controls);
   const insightsSource = new SyntheticInsightsSource(controls);
 
@@ -60,11 +63,13 @@ function renderControlCenterWithSession(
               <FlagsRepositoryProvider value={flagsRepo}>
                 <DemoClockRepositoryProvider value={demoClockRepo}>
                   <MushafCatalogRepositoryProvider value={mushafCatalogRepo}>
-                    <ContentRepositoryProvider value={contentRepo}>
-                      <InsightsSourceProvider value={insightsSource}>
-                        <RamadanControlCenter initialPage={initialPage} />
-                      </InsightsSourceProvider>
-                    </ContentRepositoryProvider>
+                    <UserInspectorRepositoryProvider value={userInspectorRepo}>
+                      <ContentRepositoryProvider value={contentRepo}>
+                        <InsightsSourceProvider value={insightsSource}>
+                          <RamadanControlCenter initialPage={initialPage} />
+                        </InsightsSourceProvider>
+                      </ContentRepositoryProvider>
+                    </UserInspectorRepositoryProvider>
                   </MushafCatalogRepositoryProvider>
                 </DemoClockRepositoryProvider>
               </FlagsRepositoryProvider>
@@ -174,6 +179,18 @@ describe("widgets and accessibility behavior", () => {
 
     await user.click(screen.getByRole("button", { name: "7 days" }));
     expect(screen.getByText("7 days → 35 total sittings")).toBeInTheDocument();
+  });
+
+  it("inspects user readingContext, suhoorPrecautionMinutes, and filtered ctr:/pref: checks", async () => {
+    renderControlCenterWithSession(DEMO_SESSIONS.super_admin, "user-inspector");
+
+    expect(await screen.findByText("madani-1440")).toBeInTheDocument();
+    expect(screen.getByText("parchment")).toBeInTheDocument();
+    expect(screen.getByText("UthmanicHafs")).toBeInTheDocument();
+    expect(screen.getByText("10 min")).toBeInTheDocument();
+    expect(screen.getByText("3 completed")).toBeInTheDocument();
+    expect(screen.getByText("2 counter(s)")).toBeInTheDocument();
+    expect(screen.getByText("Book View")).toBeInTheDocument();
   });
 
   it("renders Urdu and Arabic inputs with right-to-left direction and script classes", () => {

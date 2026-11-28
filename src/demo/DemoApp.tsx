@@ -12,6 +12,7 @@ import {
   RamadanControlCenter,
   ScheduleRepositoryProvider,
   SessionProvider,
+  UserInspectorRepositoryProvider,
   type AdminSession,
   type CalendarDate,
   type Clock,
@@ -27,6 +28,7 @@ import {
   MockFlagsRepository,
   MockMushafCatalogRepository,
   MockScheduleRepository,
+  MockUserInspectorRepository,
   type NetworkMode,
 } from "./mockRepositories";
 import { SyntheticInsightsSource } from "./syntheticInsights";
@@ -43,6 +45,7 @@ interface DemoRuntime {
   flagsRepo: MockFlagsRepository;
   demoClockRepo: MockDemoClockRepository;
   mushafCatalogRepo: MockMushafCatalogRepository;
+  userInspectorRepo: MockUserInspectorRepository;
   contentRepo: MockContentRepository;
   insightsSource: SyntheticInsightsSource;
 }
@@ -81,6 +84,7 @@ function createDemoRuntime(): DemoRuntime {
     flagsRepo,
     demoClockRepo: new MockDemoClockRepository(flagsRepo),
     mushafCatalogRepo: new MockMushafCatalogRepository(controls),
+    userInspectorRepo: new MockUserInspectorRepository(controls),
     contentRepo: new MockContentRepository(controls),
     insightsSource: new SyntheticInsightsSource(controls),
   };
@@ -210,33 +214,35 @@ export function DemoApp() {
               <FlagsRepositoryProvider value={runtime.flagsRepo}>
                 <DemoClockRepositoryProvider value={runtime.demoClockRepo}>
                   <MushafCatalogRepositoryProvider value={runtime.mushafCatalogRepo}>
-                    <ContentRepositoryProvider value={runtime.contentRepo}>
-                      <InsightsSourceProvider value={runtime.insightsSource}>
-                        <RamadanControlCenter
-                          theme={theme}
-                          onToggleTheme={() =>
-                            setTheme((current) => (current === "light" ? "dark" : "light"))
-                          }
-                        />
-                        <DemoControlPanel
-                          role={role}
-                          onChangeRole={handleChangeRole}
-                          currentDate={currentDate}
-                          firstDay={firstDay}
-                          onSetDateAndTime={handleSetDateAndTime}
-                          onJumpToRamadanDay={handleJumpToRamadanDay}
-                          networkMode={networkMode}
-                          onChangeNetworkMode={handleChangeNetworkMode}
-                          emptyStats={emptyStats}
-                          onToggleEmptyStats={handleToggleEmptyStats}
-                          isSampleData={isSampleData}
-                          onToggleSampleData={setIsSampleData}
-                          onSimulateConflict={handleSimulateConflict}
-                          onResetAll={handleResetAll}
-                        />
-                        <Toaster position="top-right" theme={theme} />
-                      </InsightsSourceProvider>
-                    </ContentRepositoryProvider>
+                    <UserInspectorRepositoryProvider value={runtime.userInspectorRepo}>
+                      <ContentRepositoryProvider value={runtime.contentRepo}>
+                        <InsightsSourceProvider value={runtime.insightsSource}>
+                          <RamadanControlCenter
+                            theme={theme}
+                            onToggleTheme={() =>
+                              setTheme((current) => (current === "light" ? "dark" : "light"))
+                            }
+                          />
+                          <DemoControlPanel
+                            role={role}
+                            onChangeRole={handleChangeRole}
+                            currentDate={currentDate}
+                            firstDay={firstDay}
+                            onSetDateAndTime={handleSetDateAndTime}
+                            onJumpToRamadanDay={handleJumpToRamadanDay}
+                            networkMode={networkMode}
+                            onChangeNetworkMode={handleChangeNetworkMode}
+                            emptyStats={emptyStats}
+                            onToggleEmptyStats={handleToggleEmptyStats}
+                            isSampleData={isSampleData}
+                            onToggleSampleData={setIsSampleData}
+                            onSimulateConflict={handleSimulateConflict}
+                            onResetAll={handleResetAll}
+                          />
+                          <Toaster position="top-right" theme={theme} />
+                        </InsightsSourceProvider>
+                      </ContentRepositoryProvider>
+                    </UserInspectorRepositoryProvider>
                   </MushafCatalogRepositoryProvider>
                 </DemoClockRepositoryProvider>
               </FlagsRepositoryProvider>

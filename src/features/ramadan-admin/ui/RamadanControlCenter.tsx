@@ -28,6 +28,7 @@ import { OverviewPage } from "./pages/OverviewPage";
 import { QuranPlanPage } from "./pages/QuranPlanPage";
 import { SchedulePage } from "./pages/SchedulePage";
 import { SuhoorIftarPage } from "./pages/SuhoorIftarPage";
+import { UserInspectorPage } from "./pages/UserInspectorPage";
 
 export interface RamadanControlCenterProps {
   initialPage?: RamadanPageId;
@@ -70,6 +71,7 @@ export function RamadanControlCenter({
     "suhoor-iftar": MESSAGES.pages.suhoorIftar,
     content: MESSAGES.pages.content,
     "mushaf-catalog": MESSAGES.pages.mushafCatalog,
+    "user-inspector": MESSAGES.pages.userInspector,
   }[activePage];
 
   const handleRequestSelectPage = (nextPage: RamadanPageId) => {
@@ -112,6 +114,8 @@ export function RamadanControlCenter({
             <SuhoorIftarPage />
           ) : activePage === "mushaf-catalog" ? (
             <MushafCatalogPage />
+          ) : activePage === "user-inspector" ? (
+            <UserInspectorPage />
           ) : (
             <ContentPage onUnsavedChange={setHasUnsavedContent} />
           )}
