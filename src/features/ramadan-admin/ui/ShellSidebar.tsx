@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import {
   BarChart3,
+  BookMarked,
   BookOpen,
   Calendar,
   FileText,
@@ -15,7 +16,7 @@ import { cn, Input, Switch } from "@/ui";
 import { MESSAGES } from "../messages";
 
 export type RamadanPageId =
-  "overview" | "schedule" | "flags" | "quran-plan" | "suhoor-iftar" | "content";
+  "overview" | "schedule" | "flags" | "quran-plan" | "suhoor-iftar" | "content" | "mushaf-catalog";
 
 export interface NavItemConfig {
   id: RamadanPageId;
@@ -53,6 +54,11 @@ const RAMADAN_NAV_ITEMS: readonly NavItemConfig[] = [
     id: "content",
     label: MESSAGES.pages.content.label,
     icon: <FileText className="size-4 shrink-0" aria-hidden />,
+  },
+  {
+    id: "mushaf-catalog",
+    label: MESSAGES.pages.mushafCatalog.label,
+    icon: <BookMarked className="size-4 shrink-0" aria-hidden />,
   },
 ];
 

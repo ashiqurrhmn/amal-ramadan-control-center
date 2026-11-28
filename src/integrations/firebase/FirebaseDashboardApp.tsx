@@ -21,6 +21,7 @@ import {
   DemoClockRepositoryProvider,
   FlagsRepositoryProvider,
   InsightsSourceProvider,
+  MushafCatalogRepositoryProvider,
   RamadanControlCenter,
   ScheduleRepositoryProvider,
   SessionProvider,
@@ -33,6 +34,7 @@ import { observeAdminSession, signInToDashboard, signOutOfDashboard } from "./au
 import { getFirebaseServices } from "./client";
 import { FirebaseConfigurationError } from "./config";
 import { FirebaseDemoClockRepository, FirebaseFlagsRepository } from "./flagsRepository";
+import { FirebaseMushafCatalogRepository } from "./mushafCatalogRepository";
 import { FirebaseScheduleRepository } from "./scheduleRepository";
 
 type Theme = "light" | "dark";
@@ -197,6 +199,7 @@ function FirebaseDashboardRuntime({
       schedule: new FirebaseScheduleRepository(context),
       flags: new FirebaseFlagsRepository(context),
       demoClock: new FirebaseDemoClockRepository(context),
+      mushafCatalog: new FirebaseMushafCatalogRepository(context),
       content: new MockContentRepository(sampleControls),
       insights: new SyntheticInsightsSource(sampleControls),
     };
@@ -220,28 +223,30 @@ function FirebaseDashboardRuntime({
             <ScheduleRepositoryProvider value={repositories.schedule}>
               <FlagsRepositoryProvider value={repositories.flags}>
                 <DemoClockRepositoryProvider value={repositories.demoClock}>
-                  <ContentRepositoryProvider value={repositories.content}>
-                    <InsightsSourceProvider value={repositories.insights}>
-                      <RamadanControlCenter theme={theme} onToggleTheme={toggleTheme} />
-                      <aside className="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2 rounded-xl border bg-card p-3 text-xs text-card-foreground shadow-lg sm:flex-row sm:items-center">
-                        <p>
-                          Schedule and flags use Firebase. Content and insights are sample data in
-                          this step.
-                        </p>
-                        <Button
-                          className="shrink-0"
-                          type="button"
-                          size="sm"
-                          variant="outline"
-                          disabled={isSigningOut}
-                          onClick={() => void handleSignOut()}
-                        >
-                          {isSigningOut ? "Signing out..." : "Sign out"}
-                        </Button>
-                      </aside>
-                      <Toaster position="top-right" theme={theme} />
-                    </InsightsSourceProvider>
-                  </ContentRepositoryProvider>
+                  <MushafCatalogRepositoryProvider value={repositories.mushafCatalog}>
+                    <ContentRepositoryProvider value={repositories.content}>
+                      <InsightsSourceProvider value={repositories.insights}>
+                        <RamadanControlCenter theme={theme} onToggleTheme={toggleTheme} />
+                        <aside className="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2 rounded-xl border bg-card p-3 text-xs text-card-foreground shadow-lg sm:flex-row sm:items-center">
+                          <p>
+                            Schedule, flags, and Mushaf catalog use Firebase. Content and insights
+                            are sample data in this step.
+                          </p>
+                          <Button
+                            className="shrink-0"
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            disabled={isSigningOut}
+                            onClick={() => void handleSignOut()}
+                          >
+                            {isSigningOut ? "Signing out..." : "Sign out"}
+                          </Button>
+                        </aside>
+                        <Toaster position="top-right" theme={theme} />
+                      </InsightsSourceProvider>
+                    </ContentRepositoryProvider>
+                  </MushafCatalogRepositoryProvider>
                 </DemoClockRepositoryProvider>
               </FlagsRepositoryProvider>
             </ScheduleRepositoryProvider>

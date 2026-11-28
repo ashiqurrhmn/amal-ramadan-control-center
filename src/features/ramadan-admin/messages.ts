@@ -56,6 +56,12 @@ export const MESSAGES = {
       title: "Ramadan Content & Workflow",
       meta: "Three parts of Ramadan in four languages with review workflow",
     },
+    mushafCatalog: {
+      id: "mushaf-catalog",
+      label: "Mushaf catalog",
+      title: "Mushaf Catalog Manager",
+      meta: "Manage the 9 canonical Mushaf editions, render engines, and unified svgPage metadata",
+    },
   },
   guards: {
     signInRequiredTitle: "Sign in required",
@@ -340,5 +346,37 @@ export const MESSAGES = {
     fixedRulesTitle: "Fixed alert & precaution rules",
     fixedRulesBody:
       "Allowed alert lead times: 15, 30, 45, or 60 minutes before Suhoor/Iftar. Suhoor precaution range: 0 to 15 minutes. Each user chooses their own preferences in the mobile app; the dashboard displays aggregated usage and does not override user settings.",
+  },
+  mushafCatalog: {
+    providerMissing:
+      "Mushaf Catalog repository is not connected in this host. Wrap RamadanControlCenter with MushafCatalogRepositoryProvider to manage Mushaf editions.",
+    readinessReadyTitle: "Firestore Mushaf Catalog Ready",
+    readinessReadyBody:
+      "All 9 canonical Mushaf editions are published with unified svgPage metadata. The mobile APK will load this catalog from Firestore.",
+    readinessIncompleteTitle: "Firestore Mushaf Catalog Incomplete",
+    readinessIncompleteBody:
+      "The mobile APK stays on its bundled built-in catalog until all 9 canonical mushafId documents exist with status published.",
+    cardTitle: "Canonical Mushaf Editions",
+    cardSubtitle:
+      "Standardized 9-edition catalog supporting svg_vector and calligraphic_canvas engines in unified svgPage mode.",
+    syncButton: "Sync 9 canonical editions",
+    syncDialogTitle: "Sync all 9 canonical Mushaf editions?",
+    syncDialogBody:
+      "This writes all 9 standardized Mushaf documents (including 521-page Shemerly, Warsh/Qaloon notes, and published Kolkata Print) into mushafCatalog with unified svgPage mode.",
+    syncConfirmButton: "Sync canonical catalog",
+    colEdition: "Edition",
+    colScriptRiwayah: "Script & Riwayah",
+    colPages: "Pages",
+    colEngineFont: "Engine & Font",
+    colStatus: "Status",
+    colActions: "Actions",
+    editButton: "Edit",
+    editorTitle: "Edit Mushaf Edition",
+    saveButton: "Save edition",
+    savedToast: "Mushaf edition saved.",
+    syncedToast: "Synced all 9 canonical Mushaf editions.",
+    engineSvgVector: "SVG Vector",
+    engineCalligraphicCanvas: "Calligraphic Canvas",
+    hasImportantNoteLabel: "Includes riwayah notice",
   },
 } as const;

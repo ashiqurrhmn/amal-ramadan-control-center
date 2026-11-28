@@ -24,7 +24,14 @@ import {
 import type {
   DemoClockFlagState,
   DemoClockRepository,
+  MushafCatalogEntry,
+  MushafCatalogRepository,
 } from "@/features/ramadan-admin/extensionContracts";
+import {
+  CANONICAL_MUSHAF_ENTRIES,
+  sortMushafEntries,
+  validateMushafEntry,
+} from "@/features/ramadan-admin/logic/mushafCatalogLogic";
 import { parseCalendarDate } from "@/features/ramadan-admin/logic/scheduleLogic";
 import { validateReviewDecision } from "@/features/ramadan-admin/logic/workflowLogic";
 
@@ -344,6 +351,64 @@ export class MockDemoClockRepository implements DemoClockRepository {
 
   update(demoClockEnabled: boolean, expectedVersion: number): Promise<DemoClockFlagState> {
     return this.flagsRepo.updateDemoClock(demoClockEnabled, expectedVersion);
+  }
+}
+
+/**
+ * In-memory implementation of MushafCatalogRepository seeded with the 9
+ * canonical Mushaf editions.
+ */
+export class MockMushafCatalogRepository implements MushafCatalogRepository {
+  private entries: Map<string, MushafCatalogEntry>;
+  private readonly controls: SimulationControls;
+
+  constructor(controls: SimulationControls) {
+    this.controls = controls;
+    this.entries = this.createInitialEntries();
+  }
+
+  private createInitialEntries(): Map<string, MushafCatalogEntry> {
+    return new Map(
+      CANONICAL_MUSHAF_ENTRIES.map((entry) => [
+        entry.mushafId,
+        structuredClone({ ...entry, updatedAt: "2027-01-16T12:00:00Z" }),
+      ]),
+    );
+  }
+
+  reset(): void {
+    this.entries = this.createInitialEntries();
+  }
+
+  async list(): Promise<MushafCatalogEntry[]> {
+    await applySimulationGuards(this.controls, false);
+    return sortMushafEntries(Array.from(this.entries.values()).map((e) => structuredClone(e)));
+  }
+
+  async save(entry: MushafCatalogEntry): Promise<MushafCatalogEntry> {
+    await applySimulationGuards(this.controls, true);
+    const errors = validateMushafEntry(entry);
+    if (errors.length > 0) {
+      throw new NetworkError(errors[0]);
+    }
+    const saved: MushafCatalogEntry = {
+      ...structuredClone(entry),
+      updatedAt: this.controls.getClock().now().toISOString(),
+    };
+    this.entries.set(saved.mushafId, saved);
+    return structuredClone(saved);
+  }
+
+  async syncCanonical(entries: readonly MushafCatalogEntry[]): Promise<MushafCatalogEntry[]> {
+    await applySimulationGuards(this.controls, true);
+    const nowIso = this.controls.getClock().now().toISOString();
+    for (const entry of entries) {
+      this.entries.set(entry.mushafId, {
+        ...structuredClone(entry),
+        updatedAt: nowIso,
+      });
+    }
+    return this.list();
   }
 }
 

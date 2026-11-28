@@ -9,6 +9,7 @@ import {
   DemoClockRepositoryProvider,
   FlagsRepositoryProvider,
   InsightsSourceProvider,
+  MushafCatalogRepositoryProvider,
   RamadanControlCenter,
   ScheduleRepositoryProvider,
   SessionProvider,
@@ -23,6 +24,7 @@ import {
   MockContentRepository,
   MockDemoClockRepository,
   MockFlagsRepository,
+  MockMushafCatalogRepository,
   MockScheduleRepository,
 } from "@/demo/mockRepositories";
 import { SyntheticInsightsSource } from "@/demo/syntheticInsights";
@@ -41,6 +43,7 @@ function renderControlCenterWithSession(
   const scheduleRepo = new MockScheduleRepository(controls);
   const flagsRepo = new MockFlagsRepository(controls);
   const demoClockRepo = new MockDemoClockRepository(flagsRepo);
+  const mushafCatalogRepo = new MockMushafCatalogRepository(controls);
   const contentRepo = new MockContentRepository(controls);
   const insightsSource = new SyntheticInsightsSource(controls);
 
@@ -56,11 +59,13 @@ function renderControlCenterWithSession(
             <ScheduleRepositoryProvider value={scheduleRepo}>
               <FlagsRepositoryProvider value={flagsRepo}>
                 <DemoClockRepositoryProvider value={demoClockRepo}>
-                  <ContentRepositoryProvider value={contentRepo}>
-                    <InsightsSourceProvider value={insightsSource}>
-                      <RamadanControlCenter initialPage={initialPage} />
-                    </InsightsSourceProvider>
-                  </ContentRepositoryProvider>
+                  <MushafCatalogRepositoryProvider value={mushafCatalogRepo}>
+                    <ContentRepositoryProvider value={contentRepo}>
+                      <InsightsSourceProvider value={insightsSource}>
+                        <RamadanControlCenter initialPage={initialPage} />
+                      </InsightsSourceProvider>
+                    </ContentRepositoryProvider>
+                  </MushafCatalogRepositoryProvider>
                 </DemoClockRepositoryProvider>
               </FlagsRepositoryProvider>
             </ScheduleRepositoryProvider>
@@ -120,6 +125,24 @@ describe("widgets and accessibility behavior", () => {
       expect(demoClockSwitch).toHaveAttribute("aria-checked", "false");
     });
     expect(screen.getByText("Real Live User Mode")).toBeInTheDocument();
+  });
+
+  it("renders all 9 canonical Mushaf editions and lets super_admin edit an edition", async () => {
+    const user = userEvent.setup();
+    renderControlCenterWithSession(DEMO_SESSIONS.super_admin, "mushaf-catalog");
+
+    expect(await screen.findByText(/Firestore Mushaf Catalog Ready/i)).toBeInTheDocument();
+    expect(screen.getByText("shemerly-egypt")).toBeInTheDocument();
+    expect(screen.getByText("521 pages")).toBeInTheDocument();
+    expect(screen.getByText("kolkata-print")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /Edit Shemerly/i }));
+    const displayNameInput = await screen.findByLabelText(/Display name/i);
+    await user.clear(displayNameInput);
+    await user.type(displayNameInput, "Shemerly Egypt");
+    await user.click(screen.getByRole("button", { name: /Save edition/i }));
+
+    expect(await screen.findByText("Shemerly Egypt")).toBeInTheDocument();
   });
 
   it("renders Urdu and Arabic inputs with right-to-left direction and script classes", () => {
